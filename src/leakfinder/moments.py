@@ -147,4 +147,5 @@ def headline(packet: dict) -> str:
         if n:
             noun = {"game-changing": "game-changing move", "costly": "costly move", "slip": "slip"}[name]
             parts.append(f"{n} {noun}{'s' if n > 1 else ''}")
-    return "This game had " + " and ".join(parts) + "."
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return "This game had " + listed + "."

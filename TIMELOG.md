@@ -17,6 +17,9 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 13:16 to 13:24 | 1 | Games loader with my pre-game rating, tests |
 | 2026-12-02 | 19:10 | 1 | Opponent pre-game estimate check, 12-archive window |
 | 2026-12-02 | 19:10 | 1 | Elo expected score, calibration, residual groups, tests |
+| 2026-12-02 | 19:15 to 19:40 | 2 | Engine fixtures per game, moments, facts packet, LLM call, validator |
+| 2026-12-02 | 19:40 to 21:15 | 2 | Stockfish run over 674 games in the background |
+| 2026-12-02 | 21:15 to 21:30 | 2 | Decided-position rule, coaching run on 10 games, decisions |
 
 ## After core-complete
 

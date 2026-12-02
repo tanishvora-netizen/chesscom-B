@@ -20,6 +20,11 @@ def test_headline_counts_labels_from_the_packet():
     assert headline(packet) == "This game had 2 costly moves and 1 slip."
 
 
+def test_headline_lists_three_labels_with_commas():
+    packet = {"moments": [{"label": "slip"}, {"label": "game-changing"}, {"label": "costly"}]}
+    assert headline(packet) == "This game had 1 game-changing move, 1 costly move and 1 slip."
+
+
 def test_short_line_comes_from_cache_or_needs_an_engine():
     cache = {START: ["e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6"]}
     assert full_line(None, START, ["e2e4"], cache) == cache[START]

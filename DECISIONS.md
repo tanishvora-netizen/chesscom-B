@@ -57,10 +57,47 @@ A residual is score minus Elo expected score. Intervals come from 2000 bootstrap
 
 Games after a loss had a residual of -0.020, interval -0.078 to +0.037. The color and rating-gap groups all have intervals that include zero.
 
-## Open for phase 2
+## 13. Stockfish runs in 4 processes, one game per process
 
-Found in the run of `spikes/phase0/one_game_end_to_end.py` on game 188287517202.
+The run covers all 674 games in the 12-month window. Each process opens its own Stockfish with the settings from decision 2. Each search starts from an empty hash, so the result for a position does not depend on which process ran it or what it ran before. The parallel run matched the phase 0 cache in 88 of 88 positions. The full run took about 2 hours. Fixtures take 9.5 MB and are committed.
 
-- M1's engine line is one move long ("d5"). Stockfish returned a one-move principal variation at 200k nodes for that position. The packet needs a minimum line length or a reason it can be short.
-- The spike skips a moment when win% before the move is at most 10 or win% after is at least 90. Those thresholds are placeholders.
-- The validator checks claims but not the headline. The real response's headline said "Three costly moves" while only M1 and M2 are labelled costly and M3 is labelled a slip. The headline passed because nothing checks it.
+## 14. Engine lines are extended to 6 plies
+
+At 200k nodes, 10.3% of positions returned a 1-ply line and 23.6% a 2-ply line (53,218 positions). A one-move line gives the coach nothing to show. When a moment's line is shorter than 6 plies, code searches again from the end of the line with the same settings until it has 6 plies or the game ends. Extended lines are cached in `fixtures/engine_lines.json`, so replay needs no engine.
+
+Options were to show short lines as they are, to search the moment again with more nodes, or to extend the line. Extending keeps the node count fixed and the line deterministic.
+
+## 15. Moves in a decided position are skipped below 10% or above 90%
+
+A move is not a top moment when my win% before it was at most 10 or my win% after it was at least 90. On the full set of 26,381 of my moves, 3,100 have a label.
+
+| Rule | Moves removed | By label |
+| --- | --- | --- |
+| 5 / 95 | 0 | none |
+| 10 / 90 | 76 (2%) | 76 slips |
+| 15 / 85 | 158 (5%) | 158 slips |
+| 20 / 80 | 231 (7%) | 211 slips, 20 costly |
+
+5/95 can never remove a labelled move, because a 7-point swing cannot start below 5 or end above 95. 10/90 removes only slips in lost or won positions. 20/80 starts removing costly moves, which a player still wants to see. I picked 10/90.
+
+## 16. The headline is written by code
+
+The phase 0 response wrote "Three costly moves" when one of the three was a slip. The headline now comes from the packet's label counts, for example "This game had 1 game-changing move, 1 costly move and 1 slip." The LLM writes only the per-moment claims.
+
+## 17. Validator rules
+
+Each claim must:
+
+- cite a moment ID from the packet, with exactly one claim per moment
+- mention only the played move and the moves of that moment's engine line
+- use only that moment's numbers: move number, win% before and after, the change, and the clock
+- use a label word only if it is that moment's label
+- avoid other sites' move-classification names
+
+The prompt also tells the model to speak to the player as "you" and not to mention the packet. On the 10 newest games with that prompt, 10 of 10 responses passed the validator. All 10 stopped with end_turn on claude-sonnet-5-5, with 938 to 1286 input and 118 to 607 output tokens.
+
+## Closed from phase 0
+
+- M1's one-move line is now 6 plies (decision 14): "d5 a3 Bxc3+ Nxc3 cxd4 Qxd4".
+- The 10/90 thresholds were measured and kept (decision 15).
+- The headline no longer comes from the LLM (decision 16).
