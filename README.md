@@ -31,7 +31,7 @@ For `make live` and `make eval`, copy `.env.example` to `.env` and fill it in. T
 
 1. `chesscom.py` downloads the last 12 monthly archives, one request at a time, with an ETag cache.
 2. `games.py` keeps rated blitz games and works out my rating before each game. Chess.com stores ratings after the game, so my rating before a game is my rating after the previous one.
-3. `stats.py` gives each game an expected score from the Elo formula. Its inputs are my rating before the game, the opponent's rating before the game and my color. It then groups the residuals, which are score minus expected score, by color, rating gap, clock, previous result and opening. Each group with 15 games or more gets a bootstrap 95% interval.
+3. `stats.py` gives each game an expected score from the Elo formula. Its inputs are my rating before the game and the opponent's rating before the game. It then groups the residuals, which are score minus expected score, by color, rating gap, clock, previous result and opening. Each group with 15 games or more gets a bootstrap 95% interval.
 4. `engine.py` runs Stockfish 16 on every position at 200,000 nodes with a cleared hash. The result for a position is the same on every run. Results are stored in `fixtures/engine/`, one file per game.
 5. `moments.py` turns each evaluation into a win% and finds the three moves of mine that lost the most. A move that lost 30 points or more is "game-changing", 15 or more is "costly" and 7 or more is a "slip". It builds a facts packet for those moves: the position, the move, the engine's line, win% before and after, and my clock.
 6. `coach.py` sends the packet to claude-sonnet-5-5 and asks for one short claim per move as structured output. The validator rejects a claim that cites a move, a number or a label not in that move's facts. It also rejects any word that grades a move, except the three labels.
@@ -41,8 +41,8 @@ For `make live` and `make eval`, copy `.env.example` to `.env` and fill it in. T
 
 These numbers come from 674 games between 2025-12-22 and 2026-11-29.
 
-- The Elo model expects 0.512 and I scored 0.521. Every decile of expected score is within 0.11 of the actual score.
-- Games where I still had 120 seconds or more after move 20 in 3+0 have a residual of +0.117, with an interval of +0.052 to +0.178. This is an association. It does not show that saving time causes better results.
+- The Elo model expects 0.512 and I scored 0.521. Every decile of expected score is within 0.12 of the actual score.
+- Games where I still had 120 seconds or more after move 20 in 3+0 have a residual of +0.117, with an interval of +0.053 to +0.179. This is an association. It does not show that saving time causes better results.
 - The only other group with an interval that excludes 0 is one opening code with 16 games. DECISIONS.md 12 treats it as likely chance.
 - On the newest 60 games, all 60 explanations passed the validator. The model refused none. The 60 calls used 74,386 input and 26,294 output tokens.
 

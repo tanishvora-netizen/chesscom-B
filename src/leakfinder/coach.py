@@ -58,9 +58,13 @@ def explain(packet: dict) -> tuple[Explanation | None, dict]:
 SAN = re.compile(r"\b(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 LABELS = ("game-changing", "costly", "slip")
-# Move-classification names used by other chess sites. Our own labels are the three above.
-BANNED = re.compile(r"\b(blunder\w*|mistake\w*|inaccura\w*|brilliant|miss(?:ed)?|great move|best move|excellent|book move)\b",
-                    re.IGNORECASE)
+# Move-classification names used by other chess sites, and other words that grade a move.
+# Our own labels are the three above.
+BANNED = re.compile(
+    r"\b(blunder\w*|mistake\w*|inaccura\w*|brilliant\w*|miss(?:ed|es)?|great move|best|excellent|book move"
+    r"|bad|badly|good|weak\w*|poor\w*|dubious\w*|errors?|oversights?|terribl[ey]"
+    r"|strong\w*|accura\w*)\b",
+    re.IGNORECASE)
 
 
 def number_text(x) -> set[str]:

@@ -46,8 +46,8 @@ print(f"shared hash: {shared_seconds:.1f}s total, {shared_seconds / len(boards):
 print(f"fresh hash:  {fresh_seconds:.1f}s total, {fresh_seconds / len(boards):.2f}s per position")
 
 repeat = [evaluate(b, fresh=True) for b in boards]
-print(f"fresh vs fresh again, identical score and best move: {sum(a[:2] == b[:2] for a, b in zip(fresh_hash, repeat))}/{len(boards)}")
-print(f"shared vs fresh, identical score and best move:      {sum(a[:2] == b[:2] for a, b in zip(shared_hash, fresh_hash))}/{len(boards)}")
+print(f"fresh vs fresh again, identical score and first move: {sum(a[:2] == b[:2] for a, b in zip(fresh_hash, repeat))}/{len(boards)}")
+print(f"shared vs fresh, identical score and first move:      {sum(a[:2] == b[:2] for a, b in zip(shared_hash, fresh_hash))}/{len(boards)}")
 diffs = [(i, a[:2], b[:2]) for i, (a, b) in enumerate(zip(shared_hash, fresh_hash)) if a[:2] != b[:2]]
 for i, a, b in diffs[:3]:
     print(f"  ply {i}: shared {a} vs fresh {b}")

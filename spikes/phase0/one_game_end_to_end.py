@@ -171,12 +171,12 @@ class Report(BaseModel):
     claims: list[Claim]
 
 
-SYSTEM = """You explain chess mistakes to a club player using only the facts packet you are given.
+SYSTEM = """You explain the moves that cost a club player the most win% using only the facts packet you are given.
 Rules:
 - Every claim cites exactly one moment ID from the packet in fact_id.
 - Mention only moves that appear in that moment's "played" field or its "engine_line". Write moves in SAN exactly as the packet does, and list every move you mention in moves_mentioned.
 - Use the win% numbers as given. Do not compute new numbers.
-- Do not invent reasons the packet does not state. If you do not know why a move was bad, say what the engine preferred and the win% change.
+- Do not invent reasons the packet does not state. If you do not know why a move lost win%, say what the engine preferred and the win% change.
 - Write one claim per moment, two sentences at most."""
 
 section("5. llm call")

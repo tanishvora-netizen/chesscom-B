@@ -1,11 +1,10 @@
 """Elo expected score and residual groups.
 
 Every input to the expected score is a pre-game number: my previous game's
-rating, the opponent estimate from Game.opponent_rating_before, and my color.
+rating and the opponent estimate from Game.opponent_rating_before.
 """
 
 import io
-import math
 import random
 
 import chess.pgn
@@ -17,32 +16,19 @@ MAX_GAP = 400
 BOOTSTRAP_SAMPLES = 2000
 
 
-def expected_score(game: Game, white_bonus: float) -> float:
+def expected_score(game: Game) -> float:
     diff = game.my_rating_before - game.opponent_rating_before
-    diff += white_bonus if game.my_color == "white" else -white_bonus
     return 1 / (1 + 10 ** (-diff / 400))
 
 
-def log_loss(games: list[Game], white_bonus: float) -> float:
-    total = 0.0
-    for g in games:
-        e = expected_score(g, white_bonus)
-        total -= g.my_score * math.log(e) + (1 - g.my_score) * math.log(1 - e)
-    return total / len(games)
-
-
-def fit_white_bonus(games: list[Game]) -> float:
-    return min(range(-150, 151), key=lambda bonus: log_loss(games, bonus))
-
-
-def calibration(games: list[Game], white_bonus: float, bins: int = 10) -> list[dict]:
-    ranked = sorted(games, key=lambda g: expected_score(g, white_bonus))
+def calibration(games: list[Game], bins: int = 10) -> list[dict]:
+    ranked = sorted(games, key=lambda g: expected_score(g))
     rows = []
     for k in range(bins):
         chunk = ranked[k * len(ranked) // bins:(k + 1) * len(ranked) // bins]
         rows.append({
             "n": len(chunk),
-            "expected": sum(expected_score(g, white_bonus) for g in chunk) / len(chunk),
+            "expected": sum(expected_score(g) for g in chunk) / len(chunk),
             "actual": sum(g.my_score for g in chunk) / len(chunk),
         })
     return rows
@@ -56,13 +42,13 @@ def bootstrap_interval(values: list[float], seed: int = 0) -> tuple[float, float
     return means[int(0.025 * BOOTSTRAP_SAMPLES)], means[int(0.975 * BOOTSTRAP_SAMPLES) - 1]
 
 
-def residual_groups(games: list[Game], white_bonus: float, key) -> list[dict]:
+def residual_groups(games: list[Game], key) -> list[dict]:
     """Mean of score minus expected score per group. key returns None to leave a game out."""
     groups: dict = {}
     for g in games:
         k = key(g)
         if k is not None:
-            groups.setdefault(k, []).append(g.my_score - expected_score(g, white_bonus))
+            groups.setdefault(k, []).append(g.my_score - expected_score(g))
     rows = []
     for k, residuals in sorted(groups.items(), key=lambda item: str(item[0])):
         row = {"group": k, "n": len(residuals), "mean": sum(residuals) / len(residuals)}

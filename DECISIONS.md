@@ -44,18 +44,18 @@ Measured with `spikes/phase1/opponent_estimate.py` on 15 wins and 15 losses, aga
 
 58 of the 674 games are against 2 opponents rated near 1000, 53 of them against one player. Elo expected 0.990 in those games and I scored 0.853. With them in, the top decile expected 0.949 and scored 0.824. The rule uses only pre-game ratings, so it cannot leak a result. 615 games remain after it and after the first game, which has no pre-game rating.
 
-## 11. Elo expected score with a fitted White bonus
+## 11. Elo expected score with no White bonus
 
-Measured with `spikes/phase1/residuals.py`. The fitted White bonus is 2 Elo, and log loss is the same to four decimals at 0. Mean expected score is 0.512 and mean actual score is 0.521. Every decile is within 0.11 of its expected score. The bonus is fitted on the same games the residuals use. It is one parameter, so the effect on residuals is small.
+Measured with `spikes/phase1/residuals.py`. The expected score uses only my rating and the opponent's rating before the game. The White bonus is fixed at 0. An earlier version fitted the bonus on the same games the residuals use. That leaked each game's result into its own expected score. It also forced the White and Black residuals to balance, so the Color group could never show an effect. I picked a fixed bonus of 0 over fitting it on other games or dropping the Color group. Mean expected score is 0.512 and mean actual score is 0.521. Every decile is within 0.12 of its expected score.
 
 ## 12. Residual groups need 15 games and get a bootstrap 95% interval
 
 A residual is score minus Elo expected score. Intervals come from 2000 bootstrap resamples. Clock groups use 3+0 games only, because 3+2 clocks are not comparable. Two groups had intervals that exclude zero in the 615-game run.
 
 - B40, 16 games, residual -0.270, interval -0.451 to -0.054. Eight ECO codes reach 15 games, so one interval excluding zero by chance is likely. It is a lead to check.
-- 120 seconds or more on my clock after move 20, 202 games, residual +0.117, interval +0.052 to +0.178. The clock reading comes from inside the game, so it shows an association, not a cause. Games that ended before my move 20 are left out of the clock groups. Those 64 games had a residual of -0.106, so the clock groups leave out games that went worse than expected.
+- 120 seconds or more on my clock after move 20, 202 games, residual +0.117, interval +0.053 to +0.179. The clock reading comes from inside the game, so it shows an association, not a cause. Games that ended before my move 20 are left out of the clock groups. Those 64 games had a residual of -0.106, so the clock groups leave out games that went worse than expected.
 
-Games after a loss had a residual of -0.020, interval -0.078 to +0.037. The color and rating-gap groups all have intervals that include zero.
+The previous game is the one just before in the full list, including games left out of the model. Games after a loss had a residual of -0.018, interval -0.075 to +0.040. White games had a residual of +0.012, interval -0.039 to +0.064. Black games had a residual of +0.007, interval -0.046 to +0.061. The rating-gap groups all have intervals that include zero.
 
 ## 13. Stockfish runs in 4 processes, one game per process
 
@@ -92,7 +92,7 @@ Each claim must:
 - mention only the played move and the moves of that moment's engine line
 - use only that moment's numbers: move number, win% before and after, the change, and the clock
 - use a label word only if it is that moment's label
-- avoid other sites' move-classification names
+- avoid other sites' move-classification names and other words that grade a move
 
 The prompt also tells the model to speak to the player as "you" and not to mention the packet. On the 10 newest games with that prompt, 10 of 10 responses passed the validator. All 10 stopped with end_turn on claude-sonnet-5-5, with 938 to 1286 input and 118 to 607 output tokens.
 

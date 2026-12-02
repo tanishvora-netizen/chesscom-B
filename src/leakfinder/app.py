@@ -46,7 +46,7 @@ def create_app(mode: str) -> Flask:
     lines_cache = load_lines_cache()
 
     summary = model_summary(games)
-    rows = game_rows(games, summary["white_bonus"])
+    rows = game_rows(games)
     by_id = {game_id(g): g for g in games}
 
     app = Flask(__name__)

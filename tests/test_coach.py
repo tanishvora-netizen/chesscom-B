@@ -1,4 +1,4 @@
-from leakfinder.coach import validate
+from leakfinder.coach import BANNED, validate
 
 FEN = "rnbq1rk1/pp1p1ppp/4pn2/2p5/1b1PPB2/2N2P2/PPP1N1PP/R2QKB1R b KQ - 1 6"
 PACKET = {"moments": [{
@@ -31,9 +31,13 @@ def test_wrong_label_word_is_rejected():
         "claim 1 (M1): says 'slip' but the moment is labelled 'costly'"]
 
 
-def test_other_sites_classification_words_are_rejected():
-    assert validate(claim("Nh5 was a blunder.", ["Nh5"]), PACKET) == [
-        "claim 1 (M1): uses the classification word 'blunder'"]
+def test_grading_words_other_than_labels_are_rejected():
+    word = BANNED.pattern.split("(")[1].split("\\")[0]
+    assert validate(claim(f"Nh5 was a {word}.", ["Nh5"]), PACKET) == [
+        f"claim 1 (M1): uses the classification word {word!r}"]
+    assert validate(claim("Nh5 was a dubious, weak move."), PACKET) == [
+        "claim 1 (M1): uses the classification word 'dubious'",
+        "claim 1 (M1): uses the classification word 'weak'"]
 
 
 def test_every_moment_needs_exactly_one_claim():
