@@ -34,7 +34,7 @@ For `make live` and `make eval`, copy `.env.example` to `.env` and fill it in. T
 3. `stats.py` gives each game an expected score from the Elo formula. Its inputs are my rating before the game, the opponent's rating before the game and my color. It then groups the residuals, which are score minus expected score, by color, rating gap, clock, previous result and opening. Each group with 15 games or more gets a bootstrap 95% interval.
 4. `engine.py` runs Stockfish 16 on every position at 200,000 nodes with a cleared hash. The result for a position is the same on every run. Results are stored in `fixtures/engine/`, one file per game.
 5. `moments.py` turns each evaluation into a win% and finds the three moves of mine that lost the most. A move that lost 30 points or more is "game-changing", 15 or more is "costly" and 7 or more is a "slip". It builds a facts packet for those moves: the position, the move, the engine's line, win% before and after, and my clock.
-6. `coach.py` sends the packet to claude-sonnet-5-5 and asks for one short claim per move as structured output. The validator rejects a claim that cites a move, a number or a label not in that move's facts. It also rejects words that grade a move other than the three labels.
+6. `coach.py` sends the packet to claude-sonnet-5-5 and asks for one short claim per move as structured output. The validator rejects a claim that cites a move, a number or a label not in that move's facts. It also rejects any word that grades a move, except the three labels.
 7. `report.py` stores each explanation under a hash of the model, the prompt and the packet. Replay shows only stored explanations that passed.
 
 ## Results on my account

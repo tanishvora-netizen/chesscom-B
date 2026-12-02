@@ -17,12 +17,10 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 13:16 to 13:24 | 1 | Games loader with my pre-game rating, tests |
 | 2026-12-02 | 19:10 | 1 | Opponent pre-game estimate check, 12-archive window |
 | 2026-12-02 | 19:10 | 1 | Elo expected score, calibration, residual groups, tests |
-| 2026-12-02 | 19:15 to 19:40 | 2 | Engine fixtures per game, moments, facts packet, LLM call, validator |
-| 2026-12-02 | 19:40 to 21:15 | 2 | Stockfish run over 674 games in the background |
-| 2026-12-02 | 21:15 to 21:30 | 2 | Decided-position rule, coaching run on 10 games, decisions |
-| 2026-12-02 | 21:30 to 22:00 | 3 | Games snapshot, explanation store, eval over 30 games |
-| 2026-12-02 | 22:00 to 23:20 | 3 | Flask app, templates, screenshots, replay and live checks |
-| 2026-12-02 | 23:20 to 23:50 | 3 | Prompt fix after a rejected live call, eval over 60 games, README |
+| 2026-12-02 | 19:10 to 19:56 | 2 | Engine fixtures per game, moments, facts packet, LLM call, validator |
+| 2026-12-02 | 19:56 to 21:22 | 2 | Stockfish run over 674 games, decided-position rule, coaching run on 10 games |
+| 2026-12-02 | 21:22 to 23:38 | 3 | Games snapshot, explanation store, Flask app, eval over 60 games, README |
+| 2026-12-02 | 23:38 to 23:55 | 3 | Wording pass over the docs, no-mistakes gate |
 
 ## After core-complete
 
