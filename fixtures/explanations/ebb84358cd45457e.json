@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/186748517404",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1322,
+  "output_tokens": 327
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 17 you played Qb4, a slip that dropped your win chance from 63.6 to 51.8. The engine preferred exf5, followed by gxf5 and h3.",
+   "moves_mentioned": [
+    "Qb4",
+    "exf5",
+    "gxf5",
+    "h3"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 21 you played fxe4, a costly move that cut your win chance from 65.9 to 45.8. The engine preferred Bxe4, with Qa8 and Nc6 to follow.",
+   "moves_mentioned": [
+    "fxe4",
+    "Bxe4",
+    "Qa8",
+    "Nc6"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 22 you played Kh1, a costly move that took your win chance from 45.7 to 23.6. The engine preferred Nc6, followed by Bxc6 and dxc6.",
+   "moves_mentioned": [
+    "Kh1",
+    "Nc6",
+    "Bxc6",
+    "dxc6"
+   ]
+  }
+ ],
+ "errors": []
+}

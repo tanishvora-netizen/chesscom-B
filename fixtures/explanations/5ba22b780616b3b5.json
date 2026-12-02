@@ -1,0 +1,20 @@
+{
+ "game": "https://www.chess.com/game/live/186617720002",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 970,
+  "output_tokens": 379
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 3, your d4 was a costly move, and your win percentage fell from 76.4 to 57.9. The engine preferred exf6 there.",
+   "moves_mentioned": [
+    "d4",
+    "exf6"
+   ]
+  }
+ ],
+ "errors": []
+}

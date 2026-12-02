@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/174012250334",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1293,
+  "output_tokens": 331
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 13, d4 was a costly move that dropped your win chance from 54.3 to 34.0. The engine preferred Be5, followed by Na4 and Bxb2.",
+   "moves_mentioned": [
+    "d4",
+    "Be5",
+    "Na4",
+    "Bxb2"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 17, Bb6 was a costly move, taking your win chance from 51.7 to 22.1 with 136 seconds left on your clock. The engine preferred Be5, with Qc4 and Bxb2 to follow.",
+   "moves_mentioned": [
+    "Bb6",
+    "Be5",
+    "Qc4",
+    "Bxb2"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 24, Rac8 was a slip that lowered your win chance from 33.3 to 23.3. The engine preferred b5, and after axb5 it continued with Rc5.",
+   "moves_mentioned": [
+    "Rac8",
+    "b5",
+    "axb5",
+    "Rc5"
+   ]
+  }
+ ],
+ "errors": []
+}

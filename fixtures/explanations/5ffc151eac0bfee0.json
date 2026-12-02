@@ -1,0 +1,41 @@
+{
+ "game": "https://www.chess.com/game/live/173667441764",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1274,
+  "output_tokens": 360
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 28 you played Qxg7+, and your win chance dropped from 86.6 to 34.9, a game-changing move. The engine preferred Rxe6, with Qxg6 and Rxg6+ to follow.",
+   "moves_mentioned": [
+    "Qxg7+",
+    "Rxe6",
+    "Qxg6",
+    "Rxg6+"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 49 you played Kf5 with 12 seconds on the clock, and your win chance fell from 45.0 to 15.3, a costly move. The engine preferred Rb6, followed by Bd2.",
+   "moves_mentioned": [
+    "Kf5",
+    "Rb6",
+    "Bd2"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 50 you played Rc7+, and your win chance dropped from 50.0 to 14.0, a game-changing move. The engine preferred Rf6+, with Kg7 and Rg6+ to follow.",
+   "moves_mentioned": [
+    "Rc7+",
+    "Rf6+",
+    "Kg7",
+    "Rg6+"
+   ]
+  }
+ ],
+ "errors": []
+}

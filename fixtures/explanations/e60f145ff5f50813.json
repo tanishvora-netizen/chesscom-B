@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174013987772",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1272,
+  "output_tokens": 602
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 23 you played Ke7, a slip that took your win chance from 70.0% to 55.5%, a change of 14.5. The engine preferred Bf4 here.",
+   "moves_mentioned": [
+    "Ke7",
+    "Bf4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 24 you played Kf6, another slip, and your win chance went from 70.4% to 56.3%, a change of 14.1. The engine preferred Bf4 again.",
+   "moves_mentioned": [
+    "Kf6",
+    "Bf4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 41, with 33 seconds on your clock, you played Kc5, a game-changing move that dropped your win chance from 88.3% to 50.3%, a change of 38.0. The engine preferred Ke3.",
+   "moves_mentioned": [
+    "Kc5",
+    "Ke3"
+   ]
+  }
+ ],
+ "errors": []
+}

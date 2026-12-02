@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/173622522922",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1303,
+  "output_tokens": 265
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 20 you played Be2, a slip that dropped your win chance from 37.5 to 26.5. The engine preferred Na7.",
+   "moves_mentioned": [
+    "Be2",
+    "Na7"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 30 Kh2 was a costly move, taking your win chance from 29.1 to 11.8. The engine preferred Rb1 instead.",
+   "moves_mentioned": [
+    "Kh2",
+    "Rb1"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 33 you played Kh4, a slip that took your win chance from 10.2 to 0.0, with 60 seconds left on your clock. The engine preferred Bf3.",
+   "moves_mentioned": [
+    "Kh4",
+    "Bf3"
+   ]
+  }
+ ],
+ "errors": []
+}

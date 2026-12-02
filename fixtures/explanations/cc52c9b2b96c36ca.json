@@ -1,0 +1,41 @@
+{
+ "game": "https://www.chess.com/game/live/186614089174",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1281,
+  "output_tokens": 355
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 24 you played Qb4, a costly move that dropped your win chance from 44.3 to 24.0, a change of 20.3. The engine preferred fxe4 here, followed by dxe4 and Ba6.",
+   "moves_mentioned": [
+    "Qb4",
+    "fxe4",
+    "dxe4",
+    "Ba6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 27 you played h4, a slip that took your win chance from 49.8 to 38.3, a change of 11.5. The engine preferred Rc2, with Bd4 as the expected reply.",
+   "moves_mentioned": [
+    "h4",
+    "Rc2",
+    "Bd4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 28 you played h5, a slip that moved your win chance from 40.4 to 30.7, a change of 9.7, with 30 seconds on your clock. The engine preferred Rd2, expecting Bxd2 and then Rxc5.",
+   "moves_mentioned": [
+    "h5",
+    "Rd2",
+    "Bxd2",
+    "Rxc5"
+   ]
+  }
+ ],
+ "errors": []
+}

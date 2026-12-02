@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/186777275662",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1296,
+  "output_tokens": 662
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 10 you played Nbd7, a slip that took your win chance from 48.8 to 37.6, a change of 11.2. The engine preferred Bd6 there.",
+   "moves_mentioned": [
+    "Nbd7",
+    "Bd6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 25 you played Nxc3, a slip that dropped your win chance from 80.4 to 67.1, a change of 13.3. The engine preferred Qc6.",
+   "moves_mentioned": [
+    "Nxc3",
+    "Qc6"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 32 you played Re1+, a costly move that cut your win chance from 100.0 to 84.9, a change of 15.1. The engine preferred Qc6 instead.",
+   "moves_mentioned": [
+    "Re1+",
+    "Qc6"
+   ]
+  }
+ ],
+ "errors": []
+}

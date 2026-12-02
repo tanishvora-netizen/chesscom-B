@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174097945022",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1285,
+  "output_tokens": 275
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 27 you played Rxc6, and your win chance fell from 60.7 to 13.1, a game-changing move. The engine preferred Qd4.",
+   "moves_mentioned": [
+    "Rxc6",
+    "Qd4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 32 you played Qxa7, a costly move that dropped your win chance from 87.7 to 60.3. The engine preferred Rd1.",
+   "moves_mentioned": [
+    "Qxa7",
+    "Rd1"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 41 you played Bd1, a game-changing move that took your win chance from 51.7 to 16.0 with 42 seconds on your clock. The engine preferred Be2.",
+   "moves_mentioned": [
+    "Bd1",
+    "Be2"
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,32 @@
+{
+ "game": "https://www.chess.com/game/live/173975733446",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1142,
+  "output_tokens": 216
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 6, Nxe5 was a costly move, dropping your win chance from 54.2 to 30.1. The engine preferred Bc4, followed by h6 and O-O.",
+   "moves_mentioned": [
+    "Nxe5",
+    "Bc4",
+    "h6",
+    "O-O"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 7, Qd2 was a slip, taking your win chance from 31.3 to 20.6. The engine preferred Nc3, with Qxe5 and f4 to follow.",
+   "moves_mentioned": [
+    "Qd2",
+    "Nc3",
+    "Qxe5",
+    "f4"
+   ]
+  }
+ ],
+ "errors": []
+}

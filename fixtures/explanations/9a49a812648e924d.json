@@ -1,0 +1,20 @@
+{
+ "game": "https://www.chess.com/game/live/173621268962",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 973,
+  "output_tokens": 385
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 9, your Ng4 was a slip, taking your win% from 48.3 to 39.1, a change of 9.2. The engine preferred Nc6 there.",
+   "moves_mentioned": [
+    "Ng4",
+    "Nc6"
+   ]
+  }
+ ],
+ "errors": []
+}

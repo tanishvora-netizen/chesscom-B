@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/173975331248",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1313,
+  "output_tokens": 350
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 15 you played Rac1, a slip that dropped your win chance from 65.8 to 51.4. The engine preferred Nxe7+, followed by Qxe7 and then Na5.",
+   "moves_mentioned": [
+    "Rac1",
+    "Nxe7+",
+    "Qxe7",
+    "Na5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 17 you played Rfd1, a costly move that took your win chance from 67.9 to 50.3. The engine preferred Na5, with Nc4 as the expected reply.",
+   "moves_mentioned": [
+    "Rfd1",
+    "Na5",
+    "Nc4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 31 you played exd5, a game-changing move that cut your win chance from 55.7 to 16.9 with 96 seconds on your clock. The engine preferred Qc2, and after Qxc2 and Rxc2 it expected d4.",
+   "moves_mentioned": [
+    "exd5",
+    "Qc2",
+    "Qxc2",
+    "Rxc2",
+    "d4"
+   ]
+  }
+ ],
+ "errors": []
+}

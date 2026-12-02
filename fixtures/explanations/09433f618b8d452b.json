@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174239312334",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1267,
+  "output_tokens": 661
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 40 you played b6, while the engine preferred Rb7+. Your win% fell from 70.4 to 37.7, a change of 32.7, which makes it a game-changing move.",
+   "moves_mentioned": [
+    "b6",
+    "Rb7+"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 41 you played b7, while the engine preferred Rc8. Your win% went from 35.8 to 0.0, a change of 35.8, which makes it a game-changing move.",
+   "moves_mentioned": [
+    "b7",
+    "Rc8"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 42 you played Rc8, while the engine preferred Rg8+. Your win% collapsed from 84.3 to 0.0, a change of 84.3, which makes it a game-changing move.",
+   "moves_mentioned": [
+    "Rc8",
+    "Rg8+"
+   ]
+  }
+ ],
+ "errors": []
+}

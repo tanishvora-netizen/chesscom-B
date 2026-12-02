@@ -1,0 +1,28 @@
+{
+ "game": "https://www.chess.com/game/live/186748698704",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1143,
+  "output_tokens": 647
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 15, Bg4 was a costly move, taking your win% from 55.9 to 39.0, a change of 16.9. The engine preferred Bd3 there.",
+   "moves_mentioned": [
+    "Bg4",
+    "Bd3"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 16, Be6+ was a costly move, taking your win% from 37.3 to 14.9, a change of 22.4. The engine preferred Qe1 there.",
+   "moves_mentioned": [
+    "Be6+",
+    "Qe1"
+   ]
+  }
+ ],
+ "errors": []
+}
