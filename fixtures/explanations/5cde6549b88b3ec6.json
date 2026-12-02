@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/188287171828",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1265,
+  "output_tokens": 666
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 23, c6 was a costly move, and your win% dropped from 50.0 to 24.8, a change of 25.2. The engine preferred Rxd8+ in that position.",
+   "moves_mentioned": [
+    "c6",
+    "Rxd8+"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 45, Re8 was game-changing, taking your win% from 50.0 to 0.0, a change of 50.0. The engine preferred Rf8 here, and you had 35 seconds on the clock.",
+   "moves_mentioned": [
+    "Re8",
+    "Rf8"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 48, Ra1 was game-changing, and your win% fell from 88.2 to 50.0, a change of 38.2. The engine preferred Kg3, and you had 16 seconds left.",
+   "moves_mentioned": [
+    "Ra1",
+    "Kg3"
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,40 @@
+{
+ "game": "https://www.chess.com/game/live/173975462152",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1297,
+  "output_tokens": 302
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 16 you played Bd7, which was a game-changing move: your win chance fell from 42.9 to 10.9. The engine preferred h6, with Qc3 as the expected reply.",
+   "moves_mentioned": [
+    "Bd7",
+    "h6",
+    "Qc3"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 18 you played Nc8, a costly move that dropped your win chance from 44.0 to 27.1. The engine preferred Qd8, followed by h4 and h6.",
+   "moves_mentioned": [
+    "Nc8",
+    "Qd8",
+    "h4",
+    "h6"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 19 you played b5, which was game-changing: your win chance went from 46.3 to 11.1. The engine preferred h6, with Qe2 as the expected reply.",
+   "moves_mentioned": [
+    "b5",
+    "h6",
+    "Qe2"
+   ]
+  }
+ ],
+ "errors": []
+}

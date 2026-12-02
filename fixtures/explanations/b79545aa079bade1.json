@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/174544026064",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1318,
+  "output_tokens": 309
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 4 you played Bd3, a slip that dropped your win chance from 58.8 to 50.7. The engine preferred d4, with the idea of meeting d5 with exd5.",
+   "moves_mentioned": [
+    "Bd3",
+    "d4",
+    "d5",
+    "exd5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 11 b4 was a costly move, taking your win chance from 49.7 to 29.3. The engine preferred a3, and if Bc5 then Re1.",
+   "moves_mentioned": [
+    "b4",
+    "a3",
+    "Bc5",
+    "Re1"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 18 Kh2 was a slip, with your win chance going from 26.0 to 18.7. The engine preferred Kh1, followed by Kh8 and Rg1.",
+   "moves_mentioned": [
+    "Kh2",
+    "Kh1",
+    "Kh8",
+    "Rg1"
+   ]
+  }
+ ],
+ "errors": []
+}

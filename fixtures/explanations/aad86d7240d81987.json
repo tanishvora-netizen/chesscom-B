@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/173620721072",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1288,
+  "output_tokens": 592
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 17 you played f5, a slip that took your win chance from 49.8 to 40.5, a change of 9.3. The engine preferred Bd3.",
+   "moves_mentioned": [
+    "f5",
+    "Bd3"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 27 you played Rh5, a slip that took your win chance from 36.2 to 25.0, a change of 11.2. The engine preferred Kf7.",
+   "moves_mentioned": [
+    "Rh5",
+    "Kf7"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 42 you played Bf1, a slip that took your win chance from 27.2 to 16.7, a change of 10.5, with 85 seconds on your clock. The engine preferred Bd5.",
+   "moves_mentioned": [
+    "Bf1",
+    "Bd5"
+   ]
+  }
+ ],
+ "errors": []
+}

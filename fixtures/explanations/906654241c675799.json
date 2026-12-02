@@ -1,0 +1,51 @@
+{
+ "game": "https://www.chess.com/game/live/173622460836",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1319,
+  "output_tokens": 668
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 6, exf3 was a costly move, taking your win chance from 57.7 to 42.4, a change of 15.3. The engine preferred c5, with the line continuing dxc5 Qxd1+ Kxd1 Nf6 Rb1.",
+   "moves_mentioned": [
+    "exf3",
+    "c5",
+    "dxc5",
+    "Qxd1+",
+    "Kxd1",
+    "Nf6",
+    "Rb1"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 11, h6 was a slip, dropping your win chance from 61.1 to 51.4. The engine preferred Nxe5, followed by dxe5 Qd5 Qe2 Nd7 Bb5.",
+   "moves_mentioned": [
+    "h6",
+    "Nxe5",
+    "dxe5",
+    "Qd5",
+    "Qe2",
+    "Nd7",
+    "Bb5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 12, c5 was game-changing, cutting your win chance from 57.1 to 19.3, a change of 37.8. The engine preferred Nxe5, followed by dxe5 Qd5 Qe2 Nd7 Bb5.",
+   "moves_mentioned": [
+    "c5",
+    "Nxe5",
+    "dxe5",
+    "Qd5",
+    "Qe2",
+    "Nd7",
+    "Bb5"
+   ]
+  }
+ ],
+ "errors": []
+}

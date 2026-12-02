@@ -1,0 +1,30 @@
+{
+ "game": "https://www.chess.com/game/live/173572851046",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1145,
+  "output_tokens": 225
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 12 you played Qb8, a costly move that dropped your win chance from 50.0 to 33.4, a change of 16.6. The engine preferred Qb6 instead.",
+   "moves_mentioned": [
+    "Qb8",
+    "Qb6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 14 you played Bc6, a game-changing move that dropped your win chance from 53.9 to 12.0, a change of 41.9. The engine preferred Bxh2+, followed by Kh1 and Ne7.",
+   "moves_mentioned": [
+    "Bc6",
+    "Bxh2+",
+    "Kh1",
+    "Ne7"
+   ]
+  }
+ ],
+ "errors": []
+}

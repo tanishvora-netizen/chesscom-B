@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/186748268700",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1308,
+  "output_tokens": 816
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 27, Ne4 was a costly move, dropping your win chance from 86.0% to 68.2%, a change of 17.8. The engine preferred Nh5 here.",
+   "moves_mentioned": [
+    "Ne4",
+    "Nh5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 31, Qe8 was a game-changing move, taking your win chance from 84.2% to 48.9%, a change of 35.3. The engine preferred Nxe2 instead.",
+   "moves_mentioned": [
+    "Qe8",
+    "Nxe2"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 32, Nxc2 was a game-changing move, sending your win chance from 88.7% to 14.0%, a change of 74.7. The engine preferred Nxf5 instead.",
+   "moves_mentioned": [
+    "Nxc2",
+    "Nxf5"
+   ]
+  }
+ ],
+ "errors": []
+}

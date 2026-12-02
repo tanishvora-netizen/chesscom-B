@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/173760751710",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1263,
+  "output_tokens": 608
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 34 you played b5, a slip that dropped your win chance from 73.0 to 61.9, a change of 11.1. The engine preferred Qb7.",
+   "moves_mentioned": [
+    "b5",
+    "Qb7"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 35 you played a4, a game-changing move that took your win chance from 61.9 to 0.0, a change of 61.9. The engine preferred Qd6.",
+   "moves_mentioned": [
+    "a4",
+    "Qd6"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 41 you played Qd5 with 50 seconds on your clock, a game-changing move that cut your win chance from 81.9 to 50.3, a change of 31.6. The engine preferred Qc5.",
+   "moves_mentioned": [
+    "Qd5",
+    "Qc5"
+   ]
+  }
+ ],
+ "errors": []
+}

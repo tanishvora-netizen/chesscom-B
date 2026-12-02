@@ -1,0 +1,25 @@
+{
+ "game": "https://www.chess.com/game/live/187897190370",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 986,
+  "output_tokens": 165
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 14 you played cxb5, a costly move that dropped your win chance from 53.8 to 25.7, a change of 28.1. The engine preferred Nd5, with the line continuing Bd8, Qxa5, Bxa5+, Kf2, Bxd5.",
+   "moves_mentioned": [
+    "cxb5",
+    "Nd5",
+    "Bd8",
+    "Qxa5",
+    "Bxa5+",
+    "Kf2",
+    "Bxd5"
+   ]
+  }
+ ],
+ "errors": []
+}

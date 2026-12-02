@@ -1,0 +1,39 @@
+{
+ "game": "https://www.chess.com/game/live/174098261754",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1298,
+  "output_tokens": 319
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 11 you played Nb6, a costly move that dropped your win chance from 32.6 to 12.0. The engine preferred Qb6, followed by O-O-O.",
+   "moves_mentioned": [
+    "Nb6",
+    "Qb6",
+    "O-O-O"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 16 you played Ng4, a costly move that took your win chance from 39.7 to 18.0. The engine preferred a6, with Bd3 to follow.",
+   "moves_mentioned": [
+    "Ng4",
+    "a6",
+    "Bd3"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 47 you played Rf2 with 20 seconds on the clock, a game-changing move that sent your win chance from 77.2 down to 11.5. The engine preferred Rxf3, and after Be4 it kept going with Rf2.",
+   "moves_mentioned": [
+    "Rf2",
+    "Rxf3",
+    "Be4"
+   ]
+  }
+ ],
+ "errors": []
+}

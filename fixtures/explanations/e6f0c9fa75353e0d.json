@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174013712200",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1307,
+  "output_tokens": 685
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 13 you played a4, a slip that dropped your win chance from 73.6 to 64.5, a change of 9.1. The engine preferred d6 here.",
+   "moves_mentioned": [
+    "a4",
+    "d6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 35 you played Qc6, a costly move that took your win chance from 84.1 to 68.7, a change of 15.4, with 18 seconds on your clock. The engine preferred Ne3.",
+   "moves_mentioned": [
+    "Qc6",
+    "Ne3"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 37 you played Ne3, a game-changing move that dropped your win chance from 66.4 to 13.4, a change of 53.0, with 17 seconds left. The engine preferred Nxe7.",
+   "moves_mentioned": [
+    "Ne3",
+    "Nxe7"
+   ]
+  }
+ ],
+ "errors": []
+}
