@@ -65,3 +65,13 @@ class ChessComClient:
         for url in self.archive_urls(username)[-months:]:
             games.extend(self.get(url)["games"])
         return games
+
+
+class SnapshotClient:
+    """Serves games from a committed file, so replay needs no network."""
+
+    def __init__(self, path: Path):
+        self.games = json.loads(path.read_text())
+
+    def recent_games(self, username: str, months: int) -> list[dict]:
+        return self.games

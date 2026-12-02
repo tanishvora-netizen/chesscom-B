@@ -6,5 +6,11 @@ setup:
 test:
 	uv run pytest -q
 
-demo eval live:
-	@echo "make $@: not built yet"; exit 1
+demo:
+	uv run python -m leakfinder.app replay
+
+eval:
+	uv run python -m leakfinder.evaluate $(N)
+
+live:
+	uv run python -m leakfinder.app live

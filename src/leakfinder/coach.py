@@ -15,7 +15,7 @@ Rules:
 - Write exactly one claim per moment in the packet, and cite its ID in fact_id.
 - Mention only moves that appear in that moment's "played" field or its "engine_line". Write moves in SAN exactly as the packet does, and list every move you mention in moves_mentioned.
 - Use numbers only as they appear in that moment: move_number, win_before, win_after, win_change, clock_seconds. Do not compute new numbers.
-- If you name how bad a move was, use that moment's label word exactly: "game-changing", "costly" or "slip".
+- If you name how bad a move was, use that moment's label word exactly: "game-changing", "costly" or "slip". Use no other word or noun that grades a move; write "a costly move", not "a costly" followed by another grading word.
 - Do not invent reasons the packet does not state. If you do not know why a move was bad, say what the engine preferred and how the win% changed.
 - Speak to the player as "you". Do not mention the packet, IDs or field names.
 - Two sentences at most per claim."""
