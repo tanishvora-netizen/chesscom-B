@@ -32,16 +32,30 @@ The LLM call sends `fallbacks="default"` with the `server-side-fallback-2026-07-
 
 Before merging into main or submitting, the no-mistakes CLI runs in the same cloud container that builds the project.
 
-## 8. Stats use the last 6 monthly archives
+## 8. Stats use the last 12 monthly archives
 
-The account has 110 monthly archives, one per month with games. The last 6 run from June to November 2026, with no games in October, and hold 422 rated blitz games after aborted games are dropped. 267 of them are from August.
+The account has 110 monthly archives, one per month with games. The last 12 run from December 2025 to November 2026 and hold 674 rated blitz games after aborted games are dropped. My mean post-game rating stayed between 1929 and 2078 in each of those months. Before March 2025 it was near 1800. A 6-archive window was tried first and held 422 games.
 
-The 6 archives before that, December 2025 to May 2026, hold 252 more games. My mean post-game rating in those months was between 1929 and 2043. In the chosen window it was between 1946 and 2078. Those older games are close to my current level, so adding them would narrow the intervals without mixing in a different player. The window was chosen before this was measured.
+## 9. The opponent's pre-game rating is their post-game rating plus my change
 
-## Open for phase 1
+Measured with `spikes/phase1/opponent_estimate.py` on 15 wins and 15 losses, against each opponent's real pre-game rating read from their own archives. The estimate was exact in 29 of 30 games and 3 points high in one loss. The opponent's post-game rating alone was 7 points low after my wins and 8 points high after my losses, so using it would leak the result.
 
-- Time controls. 412 of 423 blitz games are 3+0 and 11 are 3+2. A clock reading at move 20 only compares across games with the same time control.
-- Opponent pre-game ratings. Chess.com uses Glicko, so an opponent's rating change is not exactly minus mine. The error of "opponent's post-game rating plus my change" may depend on who won, which would leak the result. It needs to be measured separately for wins and losses.
+## 10. Games against opponents rated more than 400 below me are left out of the model
+
+58 of the 674 games are against 2 opponents rated near 1000, 53 of them against one player. Elo expected 0.990 in those games and I scored 0.853. With them in, the top decile expected 0.949 and scored 0.824. The rule uses only pre-game ratings, so it cannot leak a result. 615 games remain after it and after the first game, which has no pre-game rating.
+
+## 11. Elo expected score with a fitted White bonus
+
+Measured with `spikes/phase1/residuals.py`. The fitted White bonus is 2 Elo, and log loss is the same to four decimals at 0. Mean expected score is 0.512 and mean actual score is 0.521. Every decile is within 0.11 of its expected score. The bonus is fitted on the same games the residuals use. It is one parameter, so the effect on residuals is small.
+
+## 12. Residual groups need 15 games and get a bootstrap 95% interval
+
+A residual is score minus Elo expected score. Intervals come from 2000 bootstrap resamples. Clock groups use 3+0 games only, because 3+2 clocks are not comparable. Two groups had intervals that exclude zero in the 615-game run.
+
+- B40, 16 games, residual -0.270, interval -0.451 to -0.054. Eight ECO codes reach 15 games, so one interval excluding zero by chance is likely. It is a lead to check, not a finding.
+- 120 seconds or more on my clock after move 20, 202 games, residual +0.117, interval +0.052 to +0.178. The clock reading comes from inside the game, so it shows an association, not a cause. Games that ended before my move 20 are left out of the clock groups. Those 64 games had a residual of -0.106, so the clock groups leave out games that went worse than expected.
+
+Games after a loss had a residual of -0.020, interval -0.078 to +0.037. The color and rating-gap groups all have intervals that include zero.
 
 ## Open for phase 2
 
