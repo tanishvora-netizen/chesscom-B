@@ -32,9 +32,11 @@ The LLM call sends `fallbacks="default"` with the `server-side-fallback-2026-07-
 
 Before merging into main or submitting, the no-mistakes CLI runs in the same cloud container that builds the project.
 
-## 8. Stats use the last 6 months of games
+## 8. Stats use the last 6 monthly archives
 
-The account has 110 monthly archives. The last 6 months hold 422 rated blitz games after aborted games are dropped. Older games come from a lower rating, so they would describe a player I no longer am. Twelve months would roughly double the games and narrow the intervals at that cost.
+The account has 110 monthly archives, one per month with games. The last 6 run from June to November 2026, with no games in October, and hold 422 rated blitz games after aborted games are dropped. 267 of them are from August.
+
+The 6 archives before that, December 2025 to May 2026, hold 252 more games. My mean post-game rating in those months was between 1929 and 2043. In the chosen window it was between 1946 and 2078. Those older games are close to my current level, so adding them would narrow the intervals without mixing in a different player. The window was chosen before this was measured.
 
 ## Open for phase 1
 
