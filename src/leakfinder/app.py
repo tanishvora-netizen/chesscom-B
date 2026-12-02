@@ -1,0 +1,77 @@
+"""The web app. Replay mode reads only committed files. Live mode fetches new
+games, analyses them with Stockfish and calls the LLM for explanations it has
+not stored yet.
+
+Usage: python -m leakfinder.app [replay|live]
+"""
+
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+from flask import Flask, abort, render_template
+
+from leakfinder.chesscom import ChessComClient, SnapshotClient
+from leakfinder.config import load_settings
+from leakfinder.engine import FIXTURES, analyse_game, fixture_path, open_engine
+from leakfinder.games import MONTHS, load_games
+from leakfinder.moments import load_lines_cache, save_lines_cache
+from leakfinder.report import coach_game, game_id, game_rows, model_summary
+from leakfinder.snapshot import SNAPSHOT, SNAPSHOT_TIME_CLASS, SNAPSHOT_USER
+
+WORKERS = 4
+
+
+def analyse_missing(stockfish_path: str, games) -> None:
+    missing = [g for g in games if not fixture_path(g.url).exists()]
+    if not missing:
+        return
+    print(f"analysing {len(missing)} new games with Stockfish")
+    FIXTURES.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for result in pool.map(analyse_game, [stockfish_path] * len(missing),
+                               [g.url for g in missing], [g.pgn for g in missing]):
+            print(result)
+
+
+def create_app(mode: str) -> Flask:
+    live = mode == "live"
+    settings = load_settings(need_chesscom=live)
+    if live:
+        client = ChessComClient(settings.contact_email, settings.cache_dir)
+        games = load_games(client, settings.username, settings.time_class, MONTHS)
+        analyse_missing(settings.stockfish_path, games)
+    else:
+        games = load_games(SnapshotClient(SNAPSHOT), SNAPSHOT_USER, SNAPSHOT_TIME_CLASS, MONTHS)
+    engine = open_engine(settings.stockfish_path) if live else None
+    lines_cache = load_lines_cache()
+
+    summary = model_summary(games)
+    rows = game_rows(games, summary["white_bonus"])
+    by_id = {game_id(g): g for g in games}
+
+    app = Flask(__name__)
+
+    @app.get("/")
+    def overview():
+        return render_template("overview.html", s=summary, rows=rows, mode=mode)
+
+    @app.get("/game/<gid>")
+    def game_page(gid):
+        game = by_id.get(gid)
+        if game is None:
+            abort(404)
+        coaching = coach_game(game, engine, lines_cache, call_llm=live)
+        if live:
+            save_lines_cache(lines_cache)
+        row = next(r for r in rows if r["id"] == gid)
+        return render_template("game.html", g=game, row=row, c=coaching, mode=mode)
+
+    return app
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "replay"
+    if mode not in ("replay", "live"):
+        raise SystemExit("mode is replay or live")
+    # One thread, because live mode shares one Stockfish process between requests.
+    create_app(mode).run(port=8000, threaded=False)

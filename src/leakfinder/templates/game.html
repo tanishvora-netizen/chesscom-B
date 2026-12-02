@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ row.date }} vs {{ g.opponent }}{% endblock %}
+{% block content %}
+<h2>{{ row.date }}, {{ g.my_color }} against {{ g.opponent }}, {{ row.result }}</h2>
+<p class="small muted">{% if row.expected is not none %}Expected score before the game: {{ "%.2f"|format(row.expected) }}. {% endif %}
+<a href="{{ g.url }}">Game on Chess.com</a></p>
+<p><b>{{ c.headline }}</b></p>
+<p class="small muted">These are the moves of yours that lost the most win%, by Stockfish 16 at 200k nodes. Moves made
+when the game was already lost (10% or less) or still won after the move (90% or more) are skipped. The red arrow is
+your move. The green arrow is the engine's first move.</p>
+
+{% if c.packet.moments and not c.record %}
+<p class="small muted">No stored explanation for this game. Run live mode to ask the LLM for one.</p>
+{% elif c.record and c.record.errors %}
+<p class="small">The validator rejected the LLM's explanation for this game, so only the computed facts are shown.</p>
+<ul class="small muted">{% for e in c.record.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% for m in c.packet.moments %}
+<section class="moment">
+  <div>{{ m.board|safe }}</div>
+  <div>
+    <p><span class="tag {{ m.label }}">{{ m.label }}</span> <b>Move {{ m.move_number }}: {{ m.played }}</b></p>
+    <p>Win% {{ m.win_before }} before, {{ m.win_after }} after, a change of {{ m.win_change }}.
+      {% if m.clock_seconds is not none %}{{ m.clock_seconds }} s left on your clock.{% endif %}</p>
+    <p class="line">Engine line: {{ m.engine_line|join(" ") }}</p>
+    {% if m.claim %}<p class="claim">{{ m.claim }}</p>{% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

@@ -17,10 +17,10 @@ class Settings:
     cache_dir: Path
 
 
-def load_settings() -> Settings:
+def load_settings(need_chesscom: bool = True) -> Settings:
     username = os.environ.get("CHESSCOM_USER", "").strip().lower()
     email = os.environ.get("CONTACT_EMAIL", "").strip()
-    if not username or not email:
+    if need_chesscom and (not username or not email):
         raise SystemExit("Set CHESSCOM_USER and CONTACT_EMAIL in .env (see .env.example).")
     return Settings(
         username=username,
