@@ -20,6 +20,9 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 19:15 to 19:40 | 2 | Engine fixtures per game, moments, facts packet, LLM call, validator |
 | 2026-12-02 | 19:40 to 21:15 | 2 | Stockfish run over 674 games in the background |
 | 2026-12-02 | 21:15 to 21:30 | 2 | Decided-position rule, coaching run on 10 games, decisions |
+| 2026-12-02 | 21:30 to 22:00 | 3 | Games snapshot, explanation store, eval over 30 games |
+| 2026-12-02 | 22:00 to 23:20 | 3 | Flask app, templates, screenshots, replay and live checks |
+| 2026-12-02 | 23:20 to 23:50 | 3 | Prompt fix after a rejected live call, eval over 60 games, README |
 
 ## After core-complete
 
