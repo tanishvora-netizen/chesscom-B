@@ -15,6 +15,7 @@ from leakfinder.chesscom import ChessComClient
 DRAW_CODES = {"agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"}
 LOSS_CODES = {"checkmated", "resigned", "timeout", "abandoned", "lose"}
 LONG_GAP_DAYS = 14
+MONTHS = 12
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,13 @@ class Game:
     pgn: str
     my_rating_before: int | None
     days_since_previous: float | None
+
+    @property
+    def opponent_rating_before(self) -> int | None:
+        # Measured exact in 29 of 30 games, off by 3 in the last (spikes/phase1/opponent_estimate.py).
+        if self.my_rating_before is None:
+            return None
+        return self.opponent_rating_after + (self.my_rating_after - self.my_rating_before)
 
     @property
     def long_gap(self) -> bool:
