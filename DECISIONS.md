@@ -24,3 +24,11 @@ Proposed, not yet confirmed. It appears in 37 of 423 rated blitz games (9%), and
 
 - Time controls. 412 of 423 blitz games are 3+0 and 11 are 3+2. A clock reading at move 20 only compares across games with the same time control.
 - Opponent pre-game ratings. Chess.com uses Glicko, so an opponent's rating change is not exactly minus mine. The error of "opponent's post-game rating plus my change" may depend on who won, which would leak the result. It needs to be measured separately for wins and losses.
+
+## Open for phase 2
+
+Found in the run of `spikes/phase0/one_game_end_to_end.py` on game 188287517202.
+
+- M1's engine line is one move long ("d5"). Stockfish returned a one-move principal variation at 200k nodes for that position. The packet needs a minimum line length or a reason it can be short.
+- The spike skips a moment when win% before the move is at most 10 or win% after is at least 90. Those thresholds are placeholders.
+- The validator checks claims but not the headline. The real response's headline said "Three costly moves" while only M1 and M2 are labelled costly and M3 is labelled a slip. The headline passed because nothing checks it.

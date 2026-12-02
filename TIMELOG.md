@@ -12,6 +12,8 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 12:52 | 0 | Clock and accuracies check |
 | 2026-12-02 | 12:52 to 12:55 | 0 | Stockfish timing and repeatability |
 | 2026-12-02 | 12:55 to 13:00 | 0 | DECISIONS.md and TIMELOG.md |
+| 2026-12-02 | 13:00 to 13:11 | 0 | One game through engine, packet and validator, LLM call skipped |
+| 2026-12-02 | 13:11 to 13:16 | 0 | LLM call run with a real key, validator passed the response |
 
 ## After core-complete
 
