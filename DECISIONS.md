@@ -18,7 +18,19 @@ Two details came out of the test. Aborted games keep the rating unchanged, so th
 
 ## 4. The accuracies field is not used
 
-Proposed, not yet confirmed. It appears in 37 of 423 rated blitz games (9%), and it is a number computed by Chess.com rather than by this project.
+It appears in 37 of 423 rated blitz games (9%), and it is a number computed by Chess.com rather than by this project.
+
+## 5. Default sampling, structured output and a validator for the LLM call
+
+claude-sonnet-5-5 returns a 400 for any non-default temperature, so the call cannot be made more repeatable that way. The call uses the model's default sampling. The response must parse into a fixed schema, and the validator rejects any claim that cites a moment not in the facts packet or names a move outside it.
+
+## 6. Refused requests fall back to another model on the server
+
+The LLM call sends `fallbacks="default"` with the `server-side-fallback-2026-07-01` beta. If the model refuses, the API reruns the same request on a fallback model chosen by refusal category. The spike prints `stop_reason` and `model` so a fallback shows up in the output.
+
+## 7. The no-mistakes gate runs in the cloud session
+
+Before merging into main or submitting, the no-mistakes CLI runs in the same cloud container that builds the project.
 
 ## Open for phase 1
 
