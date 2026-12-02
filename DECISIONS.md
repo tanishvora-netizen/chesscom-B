@@ -8,7 +8,7 @@ The build machine could not download Stockfish releases from GitHub, and Ubuntu 
 
 ## 2. One thread, 64 MB hash, hash cleared before every position
 
-Measured with `spikes/phase0/time_stockfish.py`. A 200k-node search takes 0.48 s per position on one thread, so 15 games take about 10.5 minutes. Clearing the hash before each position made reruns identical in 88 of 88 positions and cost nothing in speed. Keeping the hash between positions changed the score or best move in 84 of 88 positions, which would make a cache keyed by FEN depend on the order positions were searched in. Several threads would also make results vary between runs.
+Measured with `spikes/phase0/time_stockfish.py`. A 200k-node search takes 0.48 s per position on one thread, so 15 games take about 10.5 minutes. Clearing the hash before each position made reruns identical in 88 of 88 positions and cost nothing in speed. Keeping the hash between positions changed the score or the engine's first move in 84 of 88 positions, which would make a cache keyed by FEN depend on the order positions were searched in. Several threads would also make results vary between runs.
 
 ## 3. Game ratings are post-game, so my pre-game rating is my previous game's rating
 
@@ -101,3 +101,19 @@ The prompt also tells the model to speak to the player as "you" and not to menti
 - M1's one-move line is now 6 plies (decision 14): "d5 a3 Bxc3+ Nxc3 cxd4 Qxd4".
 - The 10/90 thresholds were measured and kept (decision 15).
 - The headline no longer comes from the LLM (decision 16).
+
+## 18. The app is server-rendered Flask with boards drawn by python-chess
+
+Options were Flask with server-rendered pages, FastAPI with a JavaScript front end, or Streamlit. Flask keeps the app to one Python file and three templates. python-chess draws each board as SVG with two arrows: red for my move and green for the engine's first move. The page needs no JavaScript. The dev server runs in one thread, because live mode shares one Stockfish process between requests.
+
+## 19. Replay reads a committed snapshot of the games
+
+`fixtures/games.json` holds the 685 blitz games of the 12-month window, 2.3 MB. The loader keeps 674 of them. With the engine results, the cached engine lines and the stored explanations, `make demo` needs no network, no key, no Stockfish and no `.env`. Replay always reads the snapshot as popularvines, whoever CHESSCOM_USER names.
+
+## 20. Explanations are stored under a hash of the model, the prompt and the packet
+
+A change to any of the three gives a new key, so replay never shows text written for other facts or another prompt. A stored explanation keeps the validator's errors. The app shows the claims only when that list is empty. Otherwise it shows the computed facts and the errors.
+
+## 21. The prompt forbids grading words other than the three labels
+
+The first live call outside the eval set followed "game-changing" with another site's grading word. The validator rejected it and the page showed only the facts. The prompt now says to use no grading word other than the label. It does not list the banned words, so the prompt itself names no other site's classification. All stored explanations were regenerated under the new prompt. On the newest 60 games, 60 of 60 passed.
