@@ -32,6 +32,10 @@ The LLM call sends `fallbacks="default"` with the `server-side-fallback-2026-07-
 
 Before merging into main or submitting, the no-mistakes CLI runs in the same cloud container that builds the project.
 
+## 8. Stats use the last 6 months of games
+
+The account has 110 monthly archives. The last 6 months hold 422 rated blitz games after aborted games are dropped. Older games come from a lower rating, so they would describe a player I no longer am. Twelve months would roughly double the games and narrow the intervals at that cost.
+
 ## Open for phase 1
 
 - Time controls. 412 of 423 blitz games are 3+0 and 11 are 3+2. A clock reading at move 20 only compares across games with the same time control.
