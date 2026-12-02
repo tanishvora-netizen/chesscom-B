@@ -14,6 +14,9 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 12:55 to 13:00 | 0 | DECISIONS.md and TIMELOG.md |
 | 2026-12-02 | 13:00 to 13:11 | 0 | One game through engine, packet and validator, LLM call skipped |
 | 2026-12-02 | 13:11 to 13:16 | 0 | LLM call run with a real key, validator passed the response |
+| 2026-12-02 | 13:16 to 13:24 | 1 | Games loader with my pre-game rating, tests |
+| 2026-12-02 | 19:10 | 1 | Opponent pre-game estimate check, 12-archive window |
+| 2026-12-02 | 19:10 | 1 | Elo expected score, calibration, residual groups, tests |
 
 ## After core-complete
 
