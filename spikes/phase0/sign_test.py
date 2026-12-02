@@ -57,7 +57,7 @@ def two_sided_binomial_p(k, n):
 
 post_hits = pre_hits = n = 0
 zero_change = 0
-post_misses = []
+post_breaks = []
 for prev, cur in zip(games, games[1:]):
     change = my_side(cur)["rating"] - my_side(prev)["rating"]
     if outcome(cur) == 0 or outcome(prev) == 0:
@@ -69,7 +69,7 @@ for prev, cur in zip(games, games[1:]):
     if sign(change) == outcome(cur):
         post_hits += 1
     else:
-        post_misses.append((prev["url"], cur["url"], change, my_side(cur)["result"]))
+        post_breaks.append((prev["url"], cur["url"], change, my_side(cur)["result"]))
     if sign(change) == outcome(prev):
         pre_hits += 1
 
@@ -77,6 +77,6 @@ print(f"\n{len(games)} rated {settings.time_class} games, {n} consecutive pairs 
 print(f"{zero_change} decisive pairs had zero rating change (dropped)")
 print(f"post-game hypothesis: sign matches the later game's result in {post_hits}/{n}, p = {two_sided_binomial_p(post_hits, n):.2g}")
 print(f"pre-game hypothesis:  sign matches the earlier game's result in {pre_hits}/{n}, p = {two_sided_binomial_p(pre_hits, n):.2g}")
-print(f"pairs that break the post-game rule (possible missing games): {len(post_misses)}")
-for miss in post_misses[:5]:
-    print("  ", miss)
+print(f"pairs that break the post-game rule (possible missing games): {len(post_breaks)}")
+for pair in post_breaks[:5]:
+    print("  ", pair)

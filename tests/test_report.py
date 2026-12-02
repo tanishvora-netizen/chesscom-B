@@ -44,3 +44,23 @@ def test_replay_needs_no_engine_or_key(tmp_path, monkeypatch, game):
     coaching = report.coach_game(game, None, load_lines_cache(), call_llm=False)
     assert coaching["record"] is None
     assert len(coaching["packet"]["moments"]) == 3
+
+
+def test_previous_game_counts_games_left_out_of_the_model():
+    from datetime import datetime, timezone
+
+    from leakfinder.games import Game
+
+    def g(n, score, my_before, opp_after):
+        return Game(
+            url=f"u{n}", end_time=datetime(2026, 1, n, tzinfo=timezone.utc), time_control="600",
+            my_color="white", my_score=score, my_rating_after=2000, opponent="o",
+            opponent_rating_after=opp_after, eco=None, pgn="", my_rating_before=my_before,
+        )
+
+    draws = [g(n, 0.5, 2000, 2000) for n in range(1, 11)]
+    loss = g(11, 0.0, 2000, 2000)
+    win_left_out = g(12, 1.0, 2000, 1000)
+    after_win = g(13, 0.5, 2000, 2000)
+    groups = dict(report.model_summary([*draws, loss, win_left_out, after_win])["groups"])
+    assert [r["group"] for r in groups["Previous game"]] == ["after a win or draw"]

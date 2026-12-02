@@ -17,7 +17,7 @@ from leakfinder.engine import load_fixture
 from leakfinder.games import Game
 from leakfinder.moments import facts_packet, headline, label, swings, top_moments
 from leakfinder.stats import (
-    calibration, expected_score, fit_white_bonus, model_games, my_clock_after_move, residual_groups,
+    calibration, expected_score, model_games, my_clock_after_move, residual_groups,
 )
 
 EXPLANATIONS = ROOT / "fixtures" / "explanations"
@@ -86,7 +86,7 @@ def board_svg(moment: dict, my_color: str) -> str:
     return chess.svg.board(board, arrows=arrows, orientation=orientation, size=300)
 
 
-def game_rows(games: list[Game], white_bonus: float) -> list[dict]:
+def game_rows(games: list[Game]) -> list[dict]:
     """One row per game, newest first. Expected score uses pre-game numbers only."""
     rows = []
     for g in reversed(games):
@@ -100,7 +100,7 @@ def game_rows(games: list[Game], white_bonus: float) -> list[dict]:
             "color": g.my_color,
             "opponent": g.opponent,
             "result": {1.0: "won", 0.5: "drew", 0.0: "lost"}[g.my_score],
-            "expected": expected_score(g, white_bonus) if g.my_rating_before is not None else None,
+            "expected": expected_score(g) if g.my_rating_before is not None else None,
             "analysed": moments is not None,
             "counts": counts,
         })
@@ -146,8 +146,7 @@ def clock_bucket(g: Game) -> str | None:
 
 def model_summary(games: list[Game]) -> dict:
     used = model_games(games)
-    bonus = fit_white_bonus(used)
-    previous = {cur.url: prev for prev, cur in zip(used, used[1:])}
+    previous = {cur.url: prev for prev, cur in zip(games, games[1:])}
 
     def after_loss(g):
         prev = previous.get(g.url)
@@ -160,17 +159,16 @@ def model_summary(games: list[Game]) -> dict:
         "used": len(used),
         "first": games[0].end_time.date().isoformat(),
         "last": games[-1].end_time.date().isoformat(),
-        "white_bonus": bonus,
-        "expected": sum(expected_score(g, bonus) for g in used) / len(used),
+        "expected": sum(expected_score(g) for g in used) / len(used),
         "actual": sum(g.my_score for g in used) / len(used),
-        "calibration": calibration(used, bonus),
+        "calibration": calibration(used),
         "groups": [
-            ("Color", residual_groups(used, bonus, lambda g: g.my_color)),
-            ("Rating gap before the game", in_order(residual_groups(used, bonus, gap_bucket), GAP_ORDER)),
+            ("Color", residual_groups(used, lambda g: g.my_color)),
+            ("Rating gap before the game", in_order(residual_groups(used, gap_bucket), GAP_ORDER)),
             ("Your clock after move 20, 3+0 games",
-             in_order(residual_groups(used, bonus, clock_bucket), CLOCK_ORDER)),
-            ("Previous game", residual_groups(used, bonus, after_loss)),
+             in_order(residual_groups(used, clock_bucket), CLOCK_ORDER)),
+            ("Previous game", residual_groups(used, after_loss)),
             ("Opening (ECO codes with 15 games or more)",
-             [r for r in residual_groups(used, bonus, lambda g: g.eco) if r["n"] >= 15]),
+             [r for r in residual_groups(used, lambda g: g.eco) if r["n"] >= 15]),
         ],
     }

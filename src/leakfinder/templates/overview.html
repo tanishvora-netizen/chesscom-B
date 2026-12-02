@@ -3,15 +3,14 @@
 <p class="muted">{{ s.games }} rated blitz games from {{ s.first }} to {{ s.last }}.</p>
 
 <h2>Where your results differ from your rating</h2>
-<p class="small muted">Each game gets an expected score from numbers known before it started: your rating, your opponent's
-rating and your color. A residual is your score minus that expected score. A positive residual means you scored more than
+<p class="small muted">Each game gets an expected score from numbers known before it started: your rating and your
+opponent's rating. A residual is your score minus that expected score. A positive residual means you scored more than
 your rating predicts. {{ s.games - s.used }} games are left out: the first game, and games against opponents rated more than
 400 below you.</p>
 <div class="stats">
   <div><b>{{ s.used }}</b><span class="small muted">games in the model</span></div>
   <div><b>{{ "%.3f"|format(s.expected) }}</b><span class="small muted">mean expected score</span></div>
   <div><b>{{ "%.3f"|format(s.actual) }}</b><span class="small muted">mean actual score</span></div>
-  <div><b>{{ s.white_bonus }}</b><span class="small muted">fitted White bonus, Elo</span></div>
 </div>
 
 {% for title, groups in s.groups %}
