@@ -9,14 +9,13 @@ Code and Stockfish compute every chess fact. An LLM only puts those facts into s
 
 ## Run it
 
-You need Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
+You need Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Then one command installs the dependencies and starts the app:
 
 ```
-make setup
 make demo
 ```
 
-Then open http://localhost:8000. `make demo` reads only committed files. It needs no network, no API key, no Stockfish and no `.env`.
+Open http://localhost:8000. `make demo` reads only committed files. It needs no network, no API key, no Stockfish and no `.env`.
 
 | Command | What it does | Needs |
 | --- | --- | --- |
@@ -51,4 +50,4 @@ These numbers come from 674 games between 2025-12-22 and 2026-11-29.
 - It reads one account and one time class.
 - It explains a move only through the engine's line and the win% change. It does not name tactics or plans, because nothing in the facts packet backs them.
 
-DECISIONS.md lists each choice and the measurement behind it. TIMELOG.md lists the time spent.
+NOTES.md is a short note on the design, the prompting, the limits and what I would do next. DECISIONS.md lists each choice and the measurement behind it. TIMELOG.md lists the time spent.
