@@ -1,0 +1,28 @@
+{
+ "game": "https://www.chess.com/game/live/174239523304",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1141,
+  "output_tokens": 633
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 6, your h6 was a slip: the engine preferred b5, and your win% fell from 54.9 to 45.6, a change of 9.3.",
+   "moves_mentioned": [
+    "h6",
+    "b5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 12, your Nxe5 was a game-changing move, and the engine preferred f5. Your win% went from 57.5 to 0.0, a change of 57.5.",
+   "moves_mentioned": [
+    "Nxe5",
+    "f5"
+   ]
+  }
+ ],
+ "errors": []
+}

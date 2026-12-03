@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted">{{ s.games }} rated blitz games from {{ s.first }} to {{ s.last }}.</p>
+
+<h2>Where your results differ from your rating</h2>
+<p class="small muted">Each game gets an expected score from numbers known before it started: your rating and your
+opponent's rating. A residual is your score minus that expected score. A positive residual means you scored more than
+your rating predicts. {{ s.games - s.used }} games are left out: the first game, and games against opponents rated more than
+400 below you.</p>
+<div class="stats">
+  <div><b>{{ s.used }}</b><span class="small muted">games in the model</span></div>
+  <div><b>{{ "%.3f"|format(s.expected) }}</b><span class="small muted">mean expected score</span></div>
+  <div><b>{{ "%.3f"|format(s.actual) }}</b><span class="small muted">mean actual score</span></div>
+</div>
+
+{% for title, groups in s.groups %}
+<h3>{{ title }}</h3>
+<div class="scroll"><table>
+  <tr><th>Group</th><th>Games</th><th>Residual</th><th>95% interval</th></tr>
+  {% for r in groups %}
+  <tr><td>{{ r.group }}</td><td>{{ r.n }}</td><td>{{ "%+.3f"|format(r.mean) }}</td>
+      <td>{% if r.low is defined %}{{ "%+.3f"|format(r.low) }} to {{ "%+.3f"|format(r.high) }}{% if r.low > 0 or r.high < 0 %} <b>excludes 0</b>{% endif %}{% else %}<span class="muted">under 15 games</span>{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endfor %}
+<p class="small muted">An interval that excludes 0 is still only an association. With this many groups, one or two
+will exclude 0 by chance.</p>
+
+<h3>Calibration</h3>
+<div class="scroll"><table>
+  <tr><th>Decile</th><th>Games</th><th>Expected</th><th>Actual</th></tr>
+  {% for r in s.calibration %}
+  <tr><td>{{ loop.index }}</td><td>{{ r.n }}</td><td>{{ "%.3f"|format(r.expected) }}</td><td>{{ "%.3f"|format(r.actual) }}</td></tr>
+  {% endfor %}
+</table></div>
+
+<h2>Games</h2>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Color</th><th>Opponent</th><th>Expected</th><th>Result</th><th>Costly moves</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{% if r.analysed %}<a href="/game/{{ r.id }}">{{ r.date }}</a>{% else %}{{ r.date }}{% endif %}</td>
+    <td>{{ r.color }}</td><td>{{ r.opponent }}</td>
+    <td>{{ "%.2f"|format(r.expected) if r.expected is not none else "" }}</td>
+    <td>{{ r.result }}</td>
+    <td>{% for name in ["game-changing", "costly", "slip"] %}{% if r.counts[name] %}<span class="tag {{ name }}">{{ r.counts[name] }} {{ name }}</span>{% endif %}{% endfor %}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

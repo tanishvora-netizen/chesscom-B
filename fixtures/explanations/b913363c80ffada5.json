@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174014103004",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1302,
+  "output_tokens": 686
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 4, Nf3 was a slip: the engine preferred Nxc6, and your win chance fell from 63.5% to 50.0%, a change of 13.5.",
+   "moves_mentioned": [
+    "Nf3",
+    "Nxc6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 16, Rg3 was a game-changing move, taking your win chance from 51.1% to 18.9%, a change of 32.2. The engine preferred Ba4.",
+   "moves_mentioned": [
+    "Rg3",
+    "Ba4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 21, f5 was a slip: the engine preferred Rg5, and your win chance fell from 22.3% to 10.7%, a change of 11.6.",
+   "moves_mentioned": [
+    "f5",
+    "Rg5"
+   ]
+  }
+ ],
+ "errors": []
+}

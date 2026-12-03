@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174239564226",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1303,
+  "output_tokens": 292
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 15 you played Nhf6, but the engine preferred Ne5, and your win chance went from 49.0 to 40.6, a slip of 8.4.",
+   "moves_mentioned": [
+    "Nhf6",
+    "Ne5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 17 your Nc5 was a slip: the engine preferred Ne5, and your win chance dropped from 44.9 to 32.5, a change of 12.4.",
+   "moves_mentioned": [
+    "Nc5",
+    "Ne5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 22 you played g6, a costly move, when the engine preferred Nxg3, and your win chance fell from 64.2 to 47.1, a change of 17.1 with 62 seconds on your clock.",
+   "moves_mentioned": [
+    "g6",
+    "Nxg3"
+   ]
+  }
+ ],
+ "errors": []
+}

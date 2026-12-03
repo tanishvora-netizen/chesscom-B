@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174014161708",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1297,
+  "output_tokens": 309
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 12 you played Qb6, a slip that took your win chance from 53.5 to 39.7, a change of 13.8. The engine preferred Be5 here.",
+   "moves_mentioned": [
+    "Qb6",
+    "Be5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 26 you played Qd1+, a costly move that dropped your win chance from 49.7 to 22.3, a change of 27.4, with 44 seconds on your clock. The engine preferred Rd8.",
+   "moves_mentioned": [
+    "Qd1+",
+    "Rd8"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 33 you played Qc2, a game-changing move that took your win chance from 50.0 to 0.0, a change of 50.0, with 15 seconds left on your clock. The engine preferred Qh6+.",
+   "moves_mentioned": [
+    "Qc2",
+    "Qh6+"
+   ]
+  }
+ ],
+ "errors": []
+}

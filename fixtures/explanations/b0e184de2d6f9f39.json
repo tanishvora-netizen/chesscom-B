@@ -1,0 +1,38 @@
+{
+ "game": "https://www.chess.com/game/live/173622210310",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1314,
+  "output_tokens": 329
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 19 you played Nh4, and the engine preferred b4, which would have kept your win chance near 72.9% instead of dropping it to 61.2%. That was a slip, worth 11.7 points.",
+   "moves_mentioned": [
+    "Nh4",
+    "b4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 21 you played Nf3, a costly move that took your win chance from 72.6% to 56.9%. The engine preferred b5 here.",
+   "moves_mentioned": [
+    "Nf3",
+    "b5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 32 you played Qxb5, a costly move that cut your win chance from 73.4% to 47.6%, a drop of 25.8 points, with 69 seconds left on your clock. The engine preferred Qa8+, followed by Kd7 and Rxc7+.",
+   "moves_mentioned": [
+    "Qxb5",
+    "Qa8+",
+    "Kd7",
+    "Rxc7+"
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,37 @@
+{
+ "game": "https://www.chess.com/game/live/188119414246",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1316,
+  "output_tokens": 289
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 8 you played b6, a game-changing move that dropped your win chance from 51.5 to 12.6. The engine preferred Qc7, which would have kept you much closer to level.",
+   "moves_mentioned": [
+    "b6",
+    "Qc7"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 9 you played Nxe5, a costly move that took your win chance from 43.1 to 17.6. The engine preferred Bb7 here, followed by h4 from White.",
+   "moves_mentioned": [
+    "Nxe5",
+    "Bb7",
+    "h4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 19 you played d4, a slip that lowered your win chance from 25.4 to 15.3 with 138 seconds on the clock. The engine preferred b5 instead.",
+   "moves_mentioned": [
+    "d4",
+    "b5"
+   ]
+  }
+ ],
+ "errors": []
+}

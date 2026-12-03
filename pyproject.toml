@@ -1,0 +1,26 @@
+[project]
+name = "leakfinder"
+version = "0.1.0"
+description = "AI chess coach grounded in your Chess.com games and Stockfish"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.16.0",
+    "chess>=1.11",
+    "flask>=3.1.3",
+    "httpx>=0.27",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leakfinder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/187899385428",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1315,
+  "output_tokens": 307
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 10 you played Ne2, a slip that dropped your win chance from 55.2 to 42.2. The engine preferred Nh4, which would have kept more of your edge.",
+   "moves_mentioned": [
+    "Ne2",
+    "Nh4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 20 you played b4, a costly move that took your win chance from 44.5 to 20.6. The engine preferred Qc2 here, with 23.9 less win chance lost than in the game.",
+   "moves_mentioned": [
+    "b4",
+    "Qc2"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 30 you played Ne5 with 23 seconds on the clock, a game-changing move that dropped your win chance from 71.5 to 12.2. The engine preferred Qd2, which would have kept you well ahead.",
+   "moves_mentioned": [
+    "Ne5",
+    "Qd2"
+   ]
+  }
+ ],
+ "errors": []
+}

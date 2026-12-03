@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/188286932666",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1284,
+  "output_tokens": 599
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 3 you played dxe4, a slip, and the engine preferred d4. Your win chance went from 51.7% to 44.0%, a change of 7.7.",
+   "moves_mentioned": [
+    "dxe4",
+    "d4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 23 you played Re5, a slip, where the engine preferred Rd4. Your win chance went from 69.1% to 61.1%, a change of 8.0.",
+   "moves_mentioned": [
+    "Re5",
+    "Rd4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 25 you played Rg4, a slip, and the engine preferred g6. Your win chance went from 75.0% to 67.2%, a change of 7.8.",
+   "moves_mentioned": [
+    "Rg4",
+    "g6"
+   ]
+  }
+ ],
+ "errors": []
+}

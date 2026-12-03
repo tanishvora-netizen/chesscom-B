@@ -1,0 +1,35 @@
+{
+ "game": "https://www.chess.com/game/live/174013932230",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1313,
+  "output_tokens": 827
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 12, your Qxe7 was a costly move, taking your win chance from 52.0 to 31.5, a change of 20.5. The engine preferred Nxe7 here.",
+   "moves_mentioned": [
+    "Qxe7",
+    "Nxe7"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 16, your Nxc3 was a costly move, taking your win chance from 45.8 to 20.6, a change of 25.2. The engine preferred Qc5 here.",
+   "moves_mentioned": [
+    "Nxc3",
+    "Qc5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 17, your f6 was a slip, taking your win chance from 20.5 to 11.2, a change of 9.3.",
+   "moves_mentioned": [
+    "f6"
+   ]
+  }
+ ],
+ "errors": []
+}

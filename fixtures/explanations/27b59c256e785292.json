@@ -1,0 +1,37 @@
+{
+ "game": "https://www.chess.com/game/live/173621160102",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1303,
+  "output_tokens": 758
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 11, Bc4 was a slip that dropped your win chance from 70.0 to 57.5. The engine line there runs d6, then cxb5.",
+   "moves_mentioned": [
+    "Bc4",
+    "d6",
+    "cxb5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 13, a4 was a slip, taking your win chance from 58.3 to 51.1. The engine preferred h3 here.",
+   "moves_mentioned": [
+    "a4",
+    "h3"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 23, Qxb4 was a slip that cost you win chance, going from 63.4 to 51.3. The engine preferred Rxb4 instead.",
+   "moves_mentioned": [
+    "Qxb4",
+    "Rxb4"
+   ]
+  }
+ ],
+ "errors": []
+}

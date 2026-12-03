@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/173643148524",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1278,
+  "output_tokens": 642
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 10, b4 was a slip: the engine preferred Bb7, and your win chance went from 49.7 to 40.4, a change of 9.3.",
+   "moves_mentioned": [
+    "b4",
+    "Bb7"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 23, Rfc8 was a slip, and the engine preferred h5. Your win chance went from 29.9 to 19.4, a change of 10.5.",
+   "moves_mentioned": [
+    "Rfc8",
+    "h5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 31, Nb6 was a costly move, with 27 seconds left on your clock. The engine preferred Ra8, and your win chance fell from 25.4 to 9.3, a change of 16.1.",
+   "moves_mentioned": [
+    "Nb6",
+    "Ra8"
+   ]
+  }
+ ],
+ "errors": []
+}

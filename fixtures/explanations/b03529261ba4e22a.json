@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/173760989500",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1302,
+  "output_tokens": 681
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 2, your Nf3 was a slip; the engine preferred exd5, and your win% went from 56.2 to 43.1, a change of 13.1.",
+   "moves_mentioned": [
+    "Nf3",
+    "exd5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 3, your Ng1 was a slip; the engine preferred Ng5, and your win% went from 42.1 to 33.8, a change of 8.3.",
+   "moves_mentioned": [
+    "Ng1",
+    "Ng5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 9, your Ng3 was a slip; the engine preferred d4, and your win% went from 32.8 to 22.2, a change of 10.6.",
+   "moves_mentioned": [
+    "Ng3",
+    "d4"
+   ]
+  }
+ ],
+ "errors": []
+}
