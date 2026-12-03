@@ -8,6 +8,7 @@ stale text.
 import hashlib
 import json
 
+import anthropic
 import chess
 import chess.svg
 
@@ -61,15 +62,20 @@ def coach_game(game: Game, engine, lines_cache: dict, call_llm: bool) -> dict | 
         return None
     packet = facts_packet(game, moments, engine, lines_cache)
     record = stored_explanation(packet)
+    llm_error = None
     if record is None and call_llm and packet["moments"]:
-        record = explain_and_store(game, packet)
+        try:
+            record = explain_and_store(game, packet)
+        except anthropic.APIError as e:
+            # Nothing is stored, so the next try calls the model again.
+            llm_error = f"The LLM call failed ({type(e).__name__}). The computed facts are below."
     claims = {}
     if record and not record["errors"]:
         claims = {c["fact_id"]: c["text"] for c in record["claims"]}
     for m in packet["moments"]:
         m["claim"] = claims.get(m["id"])
         m["board"] = board_svg(m, game.my_color)
-    return {"packet": packet, "headline": headline(packet), "record": record}
+    return {"packet": packet, "headline": headline(packet), "record": record, "llm_error": llm_error}
 
 
 def board_svg(moment: dict, my_color: str) -> str:
@@ -144,8 +150,20 @@ def clock_bucket(g: Game) -> str | None:
     return "120 s or more"
 
 
+# Calibration splits the games into 10 groups, so the model needs at least that many.
+MIN_MODEL_GAMES = 10
+
+
 def model_summary(games: list[Game]) -> dict:
     used = model_games(games)
+    if len(used) < MIN_MODEL_GAMES:
+        return {
+            "games": len(games),
+            "used": len(used),
+            "first": games[0].end_time.date().isoformat() if games else None,
+            "last": games[-1].end_time.date().isoformat() if games else None,
+            "too_few": True,
+        }
     previous = {cur.url: prev for prev, cur in zip(games, games[1:])}
 
     def after_loss(g):
@@ -159,6 +177,7 @@ def model_summary(games: list[Game]) -> dict:
         "used": len(used),
         "first": games[0].end_time.date().isoformat(),
         "last": games[-1].end_time.date().isoformat(),
+        "too_few": False,
         "expected": sum(expected_score(g) for g in used) / len(used),
         "actual": sum(g.my_score for g in used) / len(used),
         "calibration": calibration(used),

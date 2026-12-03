@@ -117,3 +117,13 @@ A change to any of the three gives a new key, so replay never shows text written
 ## 21. The prompt forbids grading words other than the three labels
 
 The first live call outside the eval set followed "game-changing" with another site's grading word. The validator rejected it and the page showed only the facts. The prompt now says to use no grading word other than the label. It does not list the banned words, so the prompt itself names no other site's classification. All stored explanations were regenerated under the new prompt. On the newest 60 games, 60 of 60 passed.
+
+## 22. Fixes from an outside code review
+
+Greptile reviewed the whole project and raised five findings. Each was checked against the code before any change.
+
+- The validator accepted a claim with the facts reversed: "You played d5. The engine preferred Nh5, and your win% rose from 31.8 to 53.9." It now also rejects a claim that names the engine's first move before the played move, gives win% after before win% before, or says the win% rose. I picked these checks over having code write the fact sentence, which would leave the LLM almost nothing to say. A number shared with another field of the moment, such as move 24 and 24.0%, is left out of the order check. All 60 stored explanations pass the new checks.
+- In live mode, opening a game page called the LLM. Any website open in the browser could request those pages from localhost and spend the API key. Game pages now never call the LLM. An "Explain this game" button sends a POST, and the app refuses a POST whose Origin or Sec-Fetch-Site header shows another site. I picked this over running LLM calls only from the command line.
+- An LLM request failure showed an error page instead of the game's facts. The page now shows the facts and a message, and stores nothing, so the next try calls the model again.
+- The overview crashed for an account with fewer than 10 usable games. It now shows a message in place of the model.
+- The Chess.com link on a game page is shown only when it starts with `https://www.chess.com/`.
