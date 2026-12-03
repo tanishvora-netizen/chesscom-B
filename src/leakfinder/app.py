@@ -6,6 +6,7 @@ Usage: python -m leakfinder.app [replay|live]
 """
 
 import sys
+from urllib.parse import urlsplit
 from concurrent.futures import ProcessPoolExecutor
 
 from flask import Flask, abort, redirect, render_template, request, url_for
@@ -60,6 +61,8 @@ def create_app(mode: str) -> Flask:
         if game is None:
             abort(404)
         coaching = coach_game(game, engine, lines_cache, call_llm=call_llm)
+        if coaching is None:
+            abort(404)
         if live:
             save_lines_cache(lines_cache)
         row = next(r for r in rows if r["id"] == gid)
@@ -71,10 +74,13 @@ def create_app(mode: str) -> Flask:
 
     # A paid LLM call happens only on a POST from this app's own pages. Browsers send
     # Origin with a POST, so a page on another site cannot spend the API key.
+    # A loopback Host stops a DNS rebinding page that sends a matching Origin.
     @app.post("/game/<gid>/explain")
     def explain_game(gid):
         if not live:
             abort(404)
+        if urlsplit("//" + request.host).hostname not in ("localhost", "127.0.0.1", "::1"):
+            abort(403)
         origin = request.headers.get("Origin")
         if origin is not None and origin != request.host_url.rstrip("/"):
             abort(403)
