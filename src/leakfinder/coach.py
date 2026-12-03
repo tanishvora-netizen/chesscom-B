@@ -74,8 +74,9 @@ WRONG_DIRECTION = re.compile(
     re.IGNORECASE)
 
 
-def first_position(text: str, forms: set[str], after: str = r"\w.") -> int | None:
-    found = [m.start() for f in forms for m in re.finditer(rf"(?<![{after}]){re.escape(f)}(?![\w])", text)]
+def first_position(text: str, forms: set[str], not_preceded_by: str = r"\w.") -> int | None:
+    found = [m.start() for f in forms
+             for m in re.finditer(rf"(?<![{not_preceded_by}]){re.escape(f)}(?![\w])", text)]
     return min(found) if found else None
 
 
@@ -125,7 +126,8 @@ def validate(explanation: dict, packet: dict) -> list[str]:
                 errors.append(f"{where}: names the engine's move {move} before the played move {moment['played']}")
 
         # A form shared with another number of the moment, such as "24" for move 24 and 24.0%, can't be placed.
-        other = {k: number_text(moment[k]) for k in ("move_number", "win_before", "win_after", "win_change", "clock_seconds")}
+        fields = ("move_number", "win_before", "win_after", "win_change", "clock_seconds")
+        other = {k: number_text(moment[k]) for k in fields}
         before_forms = other["win_before"] - set().union(*(v for k, v in other.items() if k != "win_before"))
         after_forms = other["win_after"] - set().union(*(v for k, v in other.items() if k != "win_after"))
         before_at = first_position(text, before_forms)
