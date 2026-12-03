@@ -74,8 +74,8 @@ WRONG_DIRECTION = re.compile(
     re.IGNORECASE)
 
 
-def first_position(text: str, forms: set[str]) -> int | None:
-    found = [m.start() for f in forms for m in re.finditer(rf"(?<![\w.]){re.escape(f)}(?![\w])", text)]
+def first_position(text: str, forms: set[str], after: str = r"\w.") -> int | None:
+    found = [m.start() for f in forms for m in re.finditer(rf"(?<![{after}]){re.escape(f)}(?![\w])", text)]
     return min(found) if found else None
 
 
@@ -115,12 +115,12 @@ def validate(explanation: dict, packet: dict) -> list[str]:
             if number not in allowed_numbers:
                 errors.append(f"{where}: number {number} is not in this moment")
 
-        played_at = first_position(text, {moment["played"]})
+        played_at = first_position(text, {moment["played"]}, r"\w")
         engine_moves = [m for m in dict.fromkeys(moment["engine_line"]) if m != moment["played"]]
-        if played_at is None and any(first_position(text, {m}) is not None for m in engine_moves):
+        if played_at is None and any(first_position(text, {m}, r"\w") is not None for m in engine_moves):
             errors.append(f"{where}: names an engine move without naming the played move {moment['played']}")
         for move in dict.fromkeys(moment["engine_line"]):
-            move_at = first_position(text, {move}) if move != moment["played"] else None
+            move_at = first_position(text, {move}, r"\w") if move != moment["played"] else None
             if played_at is not None and move_at is not None and move_at < played_at:
                 errors.append(f"{where}: names the engine's move {move} before the played move {moment['played']}")
 

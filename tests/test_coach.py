@@ -73,3 +73,11 @@ def test_win_percent_that_matches_the_move_number_is_not_misread():
 ])
 def test_other_ways_of_reversing_the_facts_are_rejected(text, moves, error):
     assert f"claim 1 (M1): {error}" in validate(claim(text, moves), PACKET)
+
+
+def test_black_move_notation_is_read_as_a_move():
+    swapped = "You played ...d5. The engine preferred Nh5, and your win% fell from 53.9 to 31.8."
+    assert validate(claim(swapped, ["d5", "Nh5"]), PACKET) == [
+        "claim 1 (M1): names the engine's move d5 before the played move Nh5"]
+    correct = "On move 6, the costly 6...Nh5 dropped your win% from 53.9 to 31.8. The engine preferred d5."
+    assert validate(claim(correct, ["Nh5", "d5"]), PACKET) == []
