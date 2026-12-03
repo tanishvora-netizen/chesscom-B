@@ -68,7 +68,10 @@ BANNED = re.compile(
 
 
 # The win% only falls at a labelled moment, so a claim that it went up has the facts backwards.
-WRONG_DIRECTION = re.compile(r"\b(rose|risen|rising|gained|improved|increased|climbed|went up)\b", re.IGNORECASE)
+WRONG_DIRECTION = re.compile(
+    r"\b(rose|ris(?:e|es|en|ing)|gain(?:ed|s|ing)?|improv\w*|increas\w*|climb\w*|jump\w*|lift\w*|boost\w*"
+    r"|rais\w*|grew|grow\w*|(?:went|goes|go|going) up)\b",
+    re.IGNORECASE)
 
 
 def first_position(text: str, forms: set[str]) -> int | None:
@@ -113,10 +116,13 @@ def validate(explanation: dict, packet: dict) -> list[str]:
                 errors.append(f"{where}: number {number} is not in this moment")
 
         played_at = first_position(text, {moment["played"]})
-        engine_first = moment["engine_line"][0] if moment["engine_line"] else None
-        engine_at = first_position(text, {engine_first}) if engine_first and engine_first != moment["played"] else None
-        if played_at is not None and engine_at is not None and engine_at < played_at:
-            errors.append(f"{where}: names the engine's move {engine_first} before the played move {moment['played']}")
+        engine_moves = [m for m in dict.fromkeys(moment["engine_line"]) if m != moment["played"]]
+        if played_at is None and any(first_position(text, {m}) is not None for m in engine_moves):
+            errors.append(f"{where}: names an engine move without naming the played move {moment['played']}")
+        for move in dict.fromkeys(moment["engine_line"]):
+            move_at = first_position(text, {move}) if move != moment["played"] else None
+            if played_at is not None and move_at is not None and move_at < played_at:
+                errors.append(f"{where}: names the engine's move {move} before the played move {moment['played']}")
 
         # A form shared with another number of the moment, such as "24" for move 24 and 24.0%, can't be placed.
         other = {k: number_text(moment[k]) for k in ("move_number", "win_before", "win_after", "win_change", "clock_seconds")}
@@ -126,6 +132,15 @@ def validate(explanation: dict, packet: dict) -> list[str]:
         after_at = first_position(text, after_forms)
         if before_at is not None and after_at is not None and after_at < before_at:
             errors.append(f"{where}: gives win% after the move before win% before it")
+        # "to 53.9 from 31.8" keeps the numbers in order but reverses their roles.
+        for form in before_forms:
+            if re.search(rf"\bto\s+{re.escape(form)}(?!\w|\.\d)", text, re.IGNORECASE):
+                errors.append(f"{where}: gives win% before the move as where it ended")
+                break
+        for form in after_forms:
+            if re.search(rf"\bfrom\s+{re.escape(form)}(?!\w|\.\d)", text, re.IGNORECASE):
+                errors.append(f"{where}: gives win% after the move as where it started")
+                break
         for word in WRONG_DIRECTION.findall(text):
             errors.append(f"{where}: says the win% {word.lower()}, but it fell")
 
