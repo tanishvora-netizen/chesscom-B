@@ -1,8 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
+{% if s.games %}
 <p class="muted">{{ s.games }} rated blitz games from {{ s.first }} to {{ s.last }}.</p>
+{% else %}
+<p class="muted">No rated games found in this time class.</p>
+{% endif %}
 
 <h2>Where your results differ from your rating</h2>
+{% if s.too_few %}
+<p class="small muted">The model needs at least 10 games with ratings from before the game. This account has {{ s.used }}.</p>
+{% else %}
 <p class="small muted">Each game gets an expected score from numbers known before it started: your rating and your
 opponent's rating. A residual is your score minus that expected score. A positive residual means you scored more than
 your rating predicts. {{ s.games - s.used }} games are left out: the first game, and games against opponents rated more than
@@ -33,6 +40,8 @@ will exclude 0 by chance.</p>
   <tr><td>{{ loop.index }}</td><td>{{ r.n }}</td><td>{{ "%.3f"|format(r.expected) }}</td><td>{{ "%.3f"|format(r.actual) }}</td></tr>
   {% endfor %}
 </table></div>
+
+{% endif %}
 
 <h2>Games</h2>
 <div class="scroll"><table>

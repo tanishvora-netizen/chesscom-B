@@ -7,8 +7,9 @@ Usage: python -m leakfinder.app [replay|live]
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from urllib.parse import urlsplit
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 from leakfinder.chesscom import ChessComClient, SnapshotClient
 from leakfinder.config import load_settings
@@ -55,16 +56,40 @@ def create_app(mode: str) -> Flask:
     def overview():
         return render_template("overview.html", s=summary, rows=rows, mode=mode)
 
-    @app.get("/game/<gid>")
-    def game_page(gid):
+    def show_game(gid, call_llm):
         game = by_id.get(gid)
         if game is None:
             abort(404)
-        coaching = coach_game(game, engine, lines_cache, call_llm=live)
+        coaching = coach_game(game, engine, lines_cache, call_llm=call_llm)
+        if coaching is None:
+            abort(404)
         if live:
             save_lines_cache(lines_cache)
         row = next(r for r in rows if r["id"] == gid)
-        return render_template("game.html", g=game, row=row, c=coaching, mode=mode)
+        return coaching, render_template("game.html", g=game, row=row, c=coaching, mode=mode)
+
+    @app.get("/game/<gid>")
+    def game_page(gid):
+        return show_game(gid, call_llm=False)[1]
+
+    # A paid LLM call happens only on a POST from this app's own pages. Browsers send
+    # Origin with a POST, so a page on another site cannot spend the API key.
+    # A loopback Host stops a DNS rebinding page that sends a matching Origin.
+    @app.post("/game/<gid>/explain")
+    def explain_game(gid):
+        if not live:
+            abort(404)
+        if urlsplit("//" + request.host).hostname not in ("localhost", "127.0.0.1", "::1"):
+            abort(403)
+        origin = request.headers.get("Origin")
+        if origin is not None and origin != request.host_url.rstrip("/"):
+            abort(403)
+        if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+            abort(403)
+        coaching, page = show_game(gid, call_llm=True)
+        if coaching["llm_error"]:
+            return page
+        return redirect(url_for("game_page", gid=gid), code=303)
 
     return app
 
