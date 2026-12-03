@@ -42,3 +42,17 @@ def test_grading_words_other_than_labels_are_rejected():
 
 def test_every_moment_needs_exactly_one_claim():
     assert validate({"claims": []}, PACKET) == ["moment M1 has 0 claims, expected 1"]
+
+
+def test_claim_that_reverses_the_facts_is_rejected():
+    text = "You played d5. The engine preferred Nh5, and your win% rose from 31.8 to 53.9."
+    assert validate(claim(text, ["d5", "Nh5"]), PACKET) == [
+        "claim 1 (M1): names the engine's move d5 before the played move Nh5",
+        "claim 1 (M1): gives win% after the move before win% before it",
+        "claim 1 (M1): says the win% rose, but it fell"]
+
+
+def test_win_percent_that_matches_the_move_number_is_not_misread():
+    packet = {"moments": [{**PACKET["moments"][0], "move_number": 31, "win_after": 31.0, "win_change": 22.9}]}
+    text = "On move 31, the costly Nh5 dropped your win% from 53.9 to 31.0. The engine preferred d5."
+    assert validate(claim(text, ["Nh5", "d5"]), packet) == []

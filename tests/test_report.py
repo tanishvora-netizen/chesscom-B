@@ -1,5 +1,7 @@
 import json
 
+import anthropic
+import httpx
 import pytest
 
 from leakfinder import report
@@ -64,3 +66,21 @@ def test_previous_game_counts_games_left_out_of_the_model():
     after_win = g(13, 0.5, 2000, 2000)
     groups = dict(report.model_summary([*draws, loss, win_left_out, after_win])["groups"])
     assert [r["group"] for r in groups["Previous game"]] == ["after a win or draw"]
+
+
+def test_failed_llm_call_still_shows_the_facts_and_stores_nothing(tmp_path, monkeypatch, game):
+    monkeypatch.setattr(report, "EXPLANATIONS", tmp_path)
+
+    def fail(packet):
+        raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com"))
+
+    monkeypatch.setattr(report, "explain", fail)
+    coaching = report.coach_game(game, None, load_lines_cache(), call_llm=True)
+    assert coaching["llm_error"].startswith("The LLM call failed")
+    assert len(coaching["packet"]["moments"]) == 3
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_summary_with_too_few_games_does_not_crash(game):
+    assert report.model_summary([])["too_few"] is True
+    assert report.model_summary([game] * 5)["too_few"] is True
