@@ -6,8 +6,8 @@ Usage: python -m leakfinder.app [replay|live]
 """
 
 import sys
-from urllib.parse import urlsplit
 from concurrent.futures import ProcessPoolExecutor
+from urllib.parse import urlsplit
 
 from flask import Flask, abort, redirect, render_template, request, url_for
 
