@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/186615693670",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1303,
+  "output_tokens": 337
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 24 you played f5, a costly move that dropped your win chance from 82.1 to 54.2. The engine preferred Bg5, followed by Kg2 and Re8.",
+   "moves_mentioned": [
+    "f5",
+    "Bg5",
+    "Kg2",
+    "Re8"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 27 you played f3, a game-changing move that took your win chance from 85.0 to 49.3 with 17 seconds on the clock. The engine preferred Rf5, followed by Rh1 and Rxg5.",
+   "moves_mentioned": [
+    "f3",
+    "Rf5",
+    "Rh1",
+    "Rxg5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 28 you played Qe8, a costly move that dropped your win chance from 50.0 to 31.9. The engine preferred Qb6, followed by gxh6 and Qxb2.",
+   "moves_mentioned": [
+    "Qe8",
+    "Qb6",
+    "gxh6",
+    "Qxb2"
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/174098482192",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1308,
+  "output_tokens": 349
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 9 you played dxe5, a game-changing move, and your win chance dropped from 52.0 to 20.6. The engine preferred Ne6, with ideas like Qb6 and Nxg7+ to follow.",
+   "moves_mentioned": [
+    "dxe5",
+    "Ne6",
+    "Qb6",
+    "Nxg7+"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 22 you played Bd2, a game-changing move, and your win chance fell from 95.9 to 50.0. The engine preferred Qxa5, followed by b6 and Qc3.",
+   "moves_mentioned": [
+    "Bd2",
+    "Qxa5",
+    "b6",
+    "Qc3"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 23 you played Rad1, a game-changing move, and your win chance went from 64.3 to 9.9. The engine preferred Qe3, and if Qxb2 then Reb1 came next.",
+   "moves_mentioned": [
+    "Rad1",
+    "Qe3",
+    "Qxb2",
+    "Reb1"
+   ]
+  }
+ ],
+ "errors": []
+}

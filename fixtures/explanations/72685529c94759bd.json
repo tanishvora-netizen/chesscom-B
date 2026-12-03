@@ -1,0 +1,32 @@
+{
+ "game": "https://www.chess.com/game/live/188286831548",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1157,
+  "output_tokens": 235
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 9 you played Bg5, a game-changing move that dropped your win chance from 71.8 to 29.7. The engine preferred Ne4, with Nbd7 and Nxf6+ to follow.",
+   "moves_mentioned": [
+    "Bg5",
+    "Ne4",
+    "Nbd7",
+    "Nxf6+"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 10 you played d5, a slip that took your win chance from 28.9 to 18.8. The engine preferred Ne4, and after Nxe4 it followed with Bxf7+.",
+   "moves_mentioned": [
+    "d5",
+    "Ne4",
+    "Nxe4",
+    "Bxf7+"
+   ]
+  }
+ ],
+ "errors": []
+}

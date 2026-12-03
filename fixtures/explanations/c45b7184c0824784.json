@@ -1,0 +1,20 @@
+{
+ "game": "https://www.chess.com/game/live/174012118532",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 973,
+  "output_tokens": 376
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 16, your Qc8 was a costly move, dropping your win chance from 81.5% to 66.3%, a change of 15.2. The engine preferred Qd5 there.",
+   "moves_mentioned": [
+    "Qc8",
+    "Qd5"
+   ]
+  }
+ ],
+ "errors": []
+}

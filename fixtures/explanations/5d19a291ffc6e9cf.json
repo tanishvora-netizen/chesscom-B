@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174013834522",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1308,
+  "output_tokens": 261
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 3 you played Nc3, a slip that took your win chance from 58.3 to 48.5. The engine preferred exd5.",
+   "moves_mentioned": [
+    "Nc3",
+    "exd5"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 23 you played b4, a slip that dropped your win chance from 61.9 to 51.6 with 103 seconds on your clock. The engine preferred Bd2.",
+   "moves_mentioned": [
+    "b4",
+    "Bd2"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 26 you played Ba3, a slip that cut your win chance from 73.6 to 65.8. The engine preferred Nxf5.",
+   "moves_mentioned": [
+    "Ba3",
+    "Nxf5"
+   ]
+  }
+ ],
+ "errors": []
+}

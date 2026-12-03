@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/186748163046",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1316,
+  "output_tokens": 660
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 14, your d4 was a costly move, dropping your win chance from 74.1 to 50.0, a change of 24.1. The engine preferred e4.",
+   "moves_mentioned": [
+    "d4",
+    "e4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 15, exd4 was a slip, taking your win chance from 55.5 to 44.8, a change of 10.7. The engine preferred e4.",
+   "moves_mentioned": [
+    "exd4",
+    "e4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 20, Re6 was a game-changing move, taking your win chance from 51.5 to 7.6, a change of 43.9. The engine preferred Kh8.",
+   "moves_mentioned": [
+    "Re6",
+    "Kh8"
+   ]
+  }
+ ],
+ "errors": []
+}

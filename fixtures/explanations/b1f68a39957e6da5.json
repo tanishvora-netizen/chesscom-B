@@ -1,0 +1,36 @@
+{
+ "game": "https://www.chess.com/game/live/174098173036",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1308,
+  "output_tokens": 271
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 4 you played Nf3, but the engine preferred Nxc6, and your win chance dropped from 63.5 to 50.0 for a slip of 13.5.",
+   "moves_mentioned": [
+    "Nf3",
+    "Nxc6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 12 you played Nxg5 where the engine preferred Bg3, and your win chance fell from 83.5 to 69.6, a slip of 13.9.",
+   "moves_mentioned": [
+    "Nxg5",
+    "Bg3"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 14 you played f4, but the engine preferred h4, and your win chance went from 76.3 to 65.5, a slip of 10.8.",
+   "moves_mentioned": [
+    "f4",
+    "h4"
+   ]
+  }
+ ],
+ "errors": []
+}

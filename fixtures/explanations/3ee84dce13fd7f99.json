@@ -1,0 +1,42 @@
+{
+ "game": "https://www.chess.com/game/live/173858511134",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1294,
+  "output_tokens": 350
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 9 you played Na3, a game-changing move that dropped your win chance from 57.7 to 25.0. The engine preferred Nbd2, followed by c5 and Ne4.",
+   "moves_mentioned": [
+    "Na3",
+    "Nbd2",
+    "c5",
+    "Ne4"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 25 you played Re1+, a game-changing move that took your win chance from 43.2 to 9.4. The engine preferred Qe6+, and after Ne7 it saw Rxb4.",
+   "moves_mentioned": [
+    "Re1+",
+    "Qe6+",
+    "Ne7",
+    "Rxb4"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 37, with 16 seconds on the clock, you played Nd4, a game-changing move that took your win chance from 32.6 to 0.0. The engine preferred Ne5+, and after Ke6 it followed with Nf3.",
+   "moves_mentioned": [
+    "Nd4",
+    "Ne5+",
+    "Ke6",
+    "Nf3"
+   ]
+  }
+ ],
+ "errors": []
+}

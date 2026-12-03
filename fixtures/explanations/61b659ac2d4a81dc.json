@@ -1,0 +1,35 @@
+{
+ "game": "https://www.chess.com/game/live/173620915342",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 1269,
+  "output_tokens": 680
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 43, Kg6 was a costly move, with 8 seconds on your clock: your win% fell from 45.5 to 17.5, a change of 28.0. The engine preferred Rxa6.",
+   "moves_mentioned": [
+    "Kg6",
+    "Rxa6"
+   ]
+  },
+  {
+   "fact_id": "M2",
+   "text": "On move 44, h5 was a slip that took your win% from 17.8 to 3.7, a change of 14.1. The engine preferred exd5.",
+   "moves_mentioned": [
+    "h5",
+    "exd5"
+   ]
+  },
+  {
+   "fact_id": "M3",
+   "text": "On move 63, Kf7 was game-changing: your win% went from 50.0 to 0.0, a change of 50.0, with 0 seconds on your clock.",
+   "moves_mentioned": [
+    "Kf7"
+   ]
+  }
+ ],
+ "errors": []
+}

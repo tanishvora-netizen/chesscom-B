@@ -1,0 +1,20 @@
+{
+ "game": "https://www.chess.com/game/live/187899264924",
+ "meta": {
+  "stop_reason": "end_turn",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 973,
+  "output_tokens": 91
+ },
+ "claims": [
+  {
+   "fact_id": "M1",
+   "text": "On move 9, your Be2 was a slip: the engine preferred Bc4, and your win chance dropped from 78.5 to 69.9.",
+   "moves_mentioned": [
+    "Be2",
+    "Bc4"
+   ]
+  }
+ ],
+ "errors": []
+}
