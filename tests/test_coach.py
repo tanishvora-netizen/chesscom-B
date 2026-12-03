@@ -1,3 +1,5 @@
+import pytest
+
 from leakfinder.coach import BANNED, validate
 
 FEN = "rnbq1rk1/pp1p1ppp/4pn2/2p5/1b1PPB2/2N2P2/PPP1N1PP/R2QKB1R b KQ - 1 6"
@@ -49,6 +51,8 @@ def test_claim_that_reverses_the_facts_is_rejected():
     assert validate(claim(text, ["d5", "Nh5"]), PACKET) == [
         "claim 1 (M1): names the engine's move d5 before the played move Nh5",
         "claim 1 (M1): gives win% after the move before win% before it",
+        "claim 1 (M1): gives win% before the move as where it ended",
+        "claim 1 (M1): gives win% after the move as where it started",
         "claim 1 (M1): says the win% rose, but it fell"]
 
 
@@ -56,3 +60,16 @@ def test_win_percent_that_matches_the_move_number_is_not_misread():
     packet = {"moments": [{**PACKET["moments"][0], "move_number": 31, "win_after": 31.0, "win_change": 22.9}]}
     text = "On move 31, the costly Nh5 dropped your win% from 53.9 to 31.0. The engine preferred d5."
     assert validate(claim(text, ["Nh5", "d5"]), packet) == []
+
+
+@pytest.mark.parametrize("text, moves, error", [
+    ("The costly d5 jumped your win% to 53.9 from 31.8.", ["d5"],
+     "names an engine move without naming the played move Nh5"),
+    ("You played e5 instead of the engine's Nh5, and your win% lifted to 53.9 from 31.8.", ["e5", "Nh5"],
+     "names the engine's move e5 before the played move Nh5"),
+    ("Your costly Nh5 took your win% to 53.9 from 31.8.", ["Nh5"], "gives win% before the move as where it ended"),
+    ("Your costly Nh5 took your win% to 53.9 from 31.8.", ["Nh5"], "gives win% after the move as where it started"),
+    ("After the costly Nh5 your win% jumped from 53.9 to 31.8.", ["Nh5"], "says the win% jumped, but it fell"),
+])
+def test_other_ways_of_reversing_the_facts_are_rejected(text, moves, error):
+    assert f"claim 1 (M1): {error}" in validate(claim(text, moves), PACKET)
