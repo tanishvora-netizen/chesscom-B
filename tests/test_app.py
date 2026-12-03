@@ -44,6 +44,22 @@ def test_post_from_another_site_is_refused(live):
     assert calls == []
 
 
+def test_post_through_a_rebound_host_is_refused(live):
+    client, calls = live
+    response = client.post(f"/game/{GAME_ID}/explain",
+                           headers={"Host": "evil.example:8000", "Origin": "http://evil.example:8000",
+                                    "Sec-Fetch-Site": "same-origin"})
+    assert response.status_code == 403
+    assert calls == []
+
+
+def test_a_game_without_analysis_is_not_found(live, monkeypatch):
+    client, calls = live
+    monkeypatch.setattr(app_module, "coach_game", lambda *args, **kwargs: None)
+    assert client.get(f"/game/{GAME_ID}").status_code == 404
+    assert client.post(f"/game/{GAME_ID}/explain", headers={"Origin": "http://localhost"}).status_code == 404
+
+
 def test_post_from_the_app_calls_the_llm_once(live):
     client, calls = live
     response = client.post(f"/game/{GAME_ID}/explain", headers={"Origin": "http://localhost"})
