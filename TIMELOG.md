@@ -24,4 +24,6 @@ Times are UTC, taken from commit times.
 
 ## After core-complete
 
-Nothing yet.
+| Date | Time | Phase | Work |
+| --- | --- | --- | --- |
+| 2026-12-03 | 22:18 to 22:27 | review | Greptile review of the whole project, five fixes |

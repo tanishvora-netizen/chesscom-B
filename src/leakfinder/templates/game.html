@@ -3,14 +3,22 @@
 {% block content %}
 <h2>{{ row.date }}, {{ g.my_color }} against {{ g.opponent }}, {{ row.result }}</h2>
 <p class="small muted">{% if row.expected is not none %}Expected score before the game: {{ "%.2f"|format(row.expected) }}. {% endif %}
-<a href="{{ g.url }}">Game on Chess.com</a></p>
+{% if g.url.startswith("https://www.chess.com/") %}<a href="{{ g.url }}">Game on Chess.com</a>{% endif %}</p>
 <p><b>{{ c.headline }}</b></p>
 <p class="small muted">These are the moves of yours that lost the most win%, by Stockfish 16 at 200k nodes. Moves made
 when the game was already lost (10% or less) or still won after the move (90% or more) are skipped. The red arrow is
 your move. The green arrow is the engine's first move.</p>
 
+{% if c.llm_error %}
+<p class="small">{{ c.llm_error }}</p>
+{% endif %}
 {% if c.packet.moments and not c.record %}
+{% if mode == "live" %}
+<form method="post" action="/game/{{ row.id }}/explain"><button type="submit">Explain this game</button>
+<span class="small muted">One LLM call. The validator checks the result before it is shown.</span></form>
+{% else %}
 <p class="small muted">No stored explanation for this game. Run live mode to ask the LLM for one.</p>
+{% endif %}
 {% elif c.record and c.record.errors %}
 <p class="small">The validator rejected the LLM's explanation for this game, so only the computed facts are shown.</p>
 <ul class="small muted">{% for e in c.record.errors %}<li>{{ e }}</li>{% endfor %}</ul>
