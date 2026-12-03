@@ -27,3 +27,4 @@ Times are UTC, taken from commit times.
 | Date | Time | Phase | Work |
 | --- | --- | --- | --- |
 | 2026-12-03 | 22:18 to 22:27 | review | Greptile review of the whole project, five fixes |
+| 2026-12-03 | 22:55 to 23:12 | submission | Design note, single-command README |
