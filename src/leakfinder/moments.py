@@ -1,4 +1,4 @@
-"""Win% swings on my moves, the top moments of a game, and the facts packet for the LLM."""
+"""Finds the moves where my win% dropped the most and builds the facts packet the LLM sees."""
 
 import io
 import json
@@ -16,11 +16,11 @@ LINE_PLIES = 6
 TOP_MOMENTS = 3
 LOST_BEFORE = 10
 STILL_WINNING_AFTER = 90
-LINES_CACHE = ROOT / "fixtures" / "engine_lines.json"
+LINES_CACHE = ROOT / "data" / "engine_lines.json"
 
 
 def win_pct(cp: int) -> float:
-    """Lichess's centipawn to win% curve."""
+    """Centipawns to win%, using the same curve as Lichess."""
     return 50 + 50 * (2 / (1 + math.exp(-0.00368208 * cp)) - 1)
 
 
@@ -35,7 +35,7 @@ def label(swing: float) -> str | None:
 
 
 def swings(game: Game, evals: list[dict]) -> list[dict]:
-    """Every move of mine with its win% before and after, from my side. evals has one entry per position."""
+    """One row per move I played, with win% before and after from my side. evals has one entry per position."""
     pgn = chess.pgn.read_game(io.StringIO(game.pgn))
     nodes = list(pgn.mainline())
     my_turn = chess.WHITE if game.my_color == "white" else chess.BLACK
@@ -71,10 +71,10 @@ def top_moments(rows: list[dict]) -> list[dict]:
 
 
 def full_line(engine: chess.engine.SimpleEngine | None, fen: str, pv: list[str], cache: dict) -> list[str]:
-    """The engine line from fen, at least LINE_PLIES long unless the game ends sooner.
+    """Engine line from fen, padded out to LINE_PLIES plies unless the game ends first.
 
-    A 200k-node search sometimes returns a one-move line. The rest is filled by
-    searching again from the end of the line, with the same settings.
+    At 200k nodes Stockfish sometimes returns just one move, so keep searching from
+    the end of the line (same settings) until it's long enough.
     """
     if len(pv) >= LINE_PLIES:
         return pv[:LINE_PLIES]
@@ -135,12 +135,12 @@ def facts_packet(game: Game, moments: list[dict], engine, lines_cache: dict) -> 
 
 
 def headline(packet: dict) -> str:
-    """Written by code from the packet, so the counts cannot be wrong."""
+    """Built from the label counts here rather than by the LLM, which got the count wrong in the first prototype (DECISIONS.md #16)."""
     counts = {}
     for m in packet["moments"]:
         counts[m["label"]] = counts.get(m["label"], 0) + 1
     if not counts:
-        return "No move of yours lost 7 or more points of win% while the game was still open."
+        return "None of your moves dropped your win% by 7+ points while the game was still open."
     parts = []
     for name in ("game-changing", "costly", "slip"):
         n = counts.get(name)

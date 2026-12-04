@@ -35,7 +35,7 @@
 <body><main>
 <header>
   <h1><a href="/">leakfinder</a></h1>
-  <span class="mode">{{ "live: new games and LLM calls" if mode == "live" else "replay: committed data only" }}</span>
+  <span class="mode">{{ "live mode" if mode == "live" else "replay mode (offline)" }}</span>
 </header>
 {% block content %}{% endblock %}
 </main></body>

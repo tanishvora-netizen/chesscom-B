@@ -1,4 +1,4 @@
-"""Phase 0: how long does Stockfish take per game at 200k nodes, and is it repeatable?"""
+"""How long does Stockfish take per game at 200k nodes, and is it repeatable?"""
 
 import io
 import time

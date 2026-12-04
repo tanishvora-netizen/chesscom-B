@@ -1,6 +1,6 @@
 import pytest
 
-from leakfinder.coach import BANNED, validate
+from leakfinder.coach import validate
 
 FEN = "rnbq1rk1/pp1p1ppp/4pn2/2p5/1b1PPB2/2N2P2/PPP1N1PP/R2QKB1R b KQ - 1 6"
 PACKET = {"moments": [{
@@ -34,7 +34,7 @@ def test_wrong_label_word_is_rejected():
 
 
 def test_grading_words_other_than_labels_are_rejected():
-    word = BANNED.pattern.split("(")[1].split("\\")[0]
+    word = "blunder"
     assert validate(claim(f"Nh5 was a {word}.", ["Nh5"]), PACKET) == [
         f"claim 1 (M1): uses the classification word {word!r}"]
     assert validate(claim("Nh5 was a dubious, weak move."), PACKET) == [

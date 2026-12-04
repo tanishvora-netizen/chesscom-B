@@ -1,4 +1,4 @@
-"""Phase 0: are the ratings in game objects pre-game or post-game?
+"""Are the ratings in game objects pre-game or post-game?
 
 If they are post-game, my rating change from one game to the next has the
 same sign as the result of the later game. If they are pre-game, it has the

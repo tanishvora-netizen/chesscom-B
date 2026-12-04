@@ -1,4 +1,4 @@
-"""Phase 0: look at real API responses before trusting any field."""
+"""Dump what real API responses look like before relying on any field."""
 
 from collections import Counter
 

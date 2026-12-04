@@ -3,11 +3,11 @@
 {% block content %}
 <h2>{{ row.date }}, {{ g.my_color }} against {{ g.opponent }}, {{ row.result }}</h2>
 <p class="small muted">{% if row.expected is not none %}Expected score before the game: {{ "%.2f"|format(row.expected) }}. {% endif %}
-{% if g.url.startswith("https://www.chess.com/") %}<a href="{{ g.url }}">Game on Chess.com</a>{% endif %}</p>
+{% if g.url.startswith("https://www.chess.com/") %}<a href="{{ g.url }}">View on Chess.com</a>{% endif %}</p>
 <p><b>{{ c.headline }}</b></p>
-<p class="small muted">These are the moves of yours that lost the most win%, by Stockfish 16 at 200k nodes. Moves made
-when the game was already lost (10% or less) or still won after the move (90% or more) are skipped. The red arrow is
-your move. The green arrow is the engine's first move.</p>
+<p class="small muted">Your moves that lost the most win% (Stockfish 16, 200k nodes). Moves made when the game was
+already decided are skipped, meaning 10% or less before the move or still 90%+ after it. Red arrow is your move,
+green is the engine's first choice.</p>
 
 {% if c.llm_error %}
 <p class="small">{{ c.llm_error }}</p>
@@ -15,12 +15,12 @@ your move. The green arrow is the engine's first move.</p>
 {% if c.packet.moments and not c.record %}
 {% if mode == "live" %}
 <form method="post" action="/game/{{ row.id }}/explain"><button type="submit">Explain this game</button>
-<span class="small muted">One LLM call. The validator checks the result before it is shown.</span></form>
+<span class="small muted">Makes one LLM call. The text only shows up if it passes the validator.</span></form>
 {% else %}
-<p class="small muted">No stored explanation for this game. Run live mode to ask the LLM for one.</p>
+<p class="small muted">No saved explanation for this game yet. You can generate one in live mode.</p>
 {% endif %}
 {% elif c.record and c.record.errors %}
-<p class="small">The validator rejected the LLM's explanation for this game, so only the computed facts are shown.</p>
+<p class="small">The LLM's explanation for this game failed the validator, so you're only seeing the computed facts.</p>
 <ul class="small muted">{% for e in c.record.errors %}<li>{{ e }}</li>{% endfor %}</ul>
 {% endif %}
 
@@ -29,8 +29,8 @@ your move. The green arrow is the engine's first move.</p>
   <div>{{ m.board|safe }}</div>
   <div>
     <p><span class="tag {{ m.label }}">{{ m.label }}</span> <b>Move {{ m.move_number }}: {{ m.played }}</b></p>
-    <p>Win% {{ m.win_before }} before, {{ m.win_after }} after, a change of {{ m.win_change }}.
-      {% if m.clock_seconds is not none %}{{ m.clock_seconds }} s left on your clock.{% endif %}</p>
+    <p>Win% went from {{ m.win_before }} to {{ m.win_after }} ({{ m.win_change }} lost).
+      {% if m.clock_seconds is not none %}You had {{ m.clock_seconds }}s left.{% endif %}</p>
     <p class="line">Engine line: {{ m.engine_line|join(" ") }}</p>
     {% if m.claim %}<p class="claim">{{ m.claim }}</p>{% endif %}
   </div>

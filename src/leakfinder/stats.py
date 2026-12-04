@@ -1,7 +1,7 @@
-"""Elo expected score and residual groups.
+"""Elo expected score, calibration and residual groups.
 
-Every input to the expected score is a pre-game number: my previous game's
-rating and the opponent estimate from Game.opponent_rating_before.
+Only pre-game numbers go into the expected score (my previous game's rating and
+Game.opponent_rating_before), otherwise the result would leak in.
 """
 
 import io
@@ -43,7 +43,7 @@ def bootstrap_interval(values: list[float], seed: int = 0) -> tuple[float, float
 
 
 def residual_groups(games: list[Game], key) -> list[dict]:
-    """Mean of score minus expected score per group. key returns None to leave a game out."""
+    """Mean residual (score minus expected) for each group. Have key return None to skip a game."""
     groups: dict = {}
     for g in games:
         k = key(g)
