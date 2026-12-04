@@ -1,6 +1,6 @@
-"""Phase 0 gate: can one game get through Stockfish, a facts packet, one LLM call and a validator?
+"""First prototype: push one game through Stockfish, a facts packet, one LLM call and the validator.
 
-Throwaway. Each stage prints what it produced so the output can be checked by hand.
+Throwaway script. Each stage prints its output so I could check it by hand.
 """
 
 import io

@@ -2,7 +2,7 @@
 
 Times are UTC, taken from commit times.
 
-## Core
+## Main build
 
 | Date | Time | Phase | Work |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Times are UTC, taken from commit times.
 | 2026-12-02 | 21:22 to 23:38 | 3 | Games snapshot, explanation store, Flask app, eval over 60 games, README |
 | 2026-12-02 | 23:38 to 23:55 | 3 | Wording pass over the docs, no-mistakes gate |
 
-## After core-complete
+## After the main build
 
 | Date | Time | Phase | Work |
 | --- | --- | --- | --- |

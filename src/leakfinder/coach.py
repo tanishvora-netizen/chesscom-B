@@ -1,4 +1,4 @@
-"""One LLM call that explains a facts packet, and the validator that checks its claims against the packet."""
+"""The LLM call that turns a facts packet into sentences, and the validator that checks them."""
 
 import json
 import os
@@ -32,7 +32,7 @@ class Explanation(BaseModel):
 
 
 def explain(packet: dict) -> tuple[Explanation | None, dict]:
-    """Returns the parsed claims, or None on a refusal, plus what the API reported about the call."""
+    """Returns (explanation, meta). explanation is None if the model refused."""
     client = anthropic.Anthropic(api_key=os.environ.get("LEAKFINDER_ANTHROPIC_KEY") or None)
     response = client.beta.messages.parse(
         model=MODEL,
@@ -58,8 +58,8 @@ def explain(packet: dict) -> tuple[Explanation | None, dict]:
 SAN = re.compile(r"\b(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 LABELS = ("game-changing", "costly", "slip")
-# Move-classification names used by other chess sites, and other words that grade a move.
-# Our own labels are the three above.
+# Words that grade a move, including other sites' move classifications.
+# The only grading words allowed are our three LABELS.
 BANNED = re.compile(
     r"\b(blunder\w*|mistake\w*|inaccura\w*|brilliant\w*|miss(?:ed|es)?|great move|best|excellent|book move"
     r"|bad|badly|good|weak\w*|poor\w*|dubious\w*|errors?|oversights?|terribl[ey]"
@@ -67,7 +67,7 @@ BANNED = re.compile(
     re.IGNORECASE)
 
 
-# The win% only falls at a labelled moment, so a claim that it went up has the facts backwards.
+# Win% always drops at a labelled moment, so "rose", "gained" etc. means the claim has it backwards.
 WRONG_DIRECTION = re.compile(
     r"\b(rose|ris(?:e|es|en|ing)|gain(?:ed|s|ing)?|improv\w*|increas\w*|climb\w*|jump\w*|lift\w*|boost\w*"
     r"|rais\w*|grew|grow\w*|(?:went|goes|go|going) up)\b",
@@ -125,7 +125,7 @@ def validate(explanation: dict, packet: dict) -> list[str]:
             if played_at is not None and move_at is not None and move_at < played_at:
                 errors.append(f"{where}: names the engine's move {move} before the played move {moment['played']}")
 
-        # A form shared with another number of the moment, such as "24" for move 24 and 24.0%, can't be placed.
+        # Skip numbers that also match another field (move 24 vs 24.0%), we can't tell which one the text means.
         fields = ("move_number", "win_before", "win_after", "win_change", "clock_seconds")
         other = {k: number_text(moment[k]) for k in fields}
         before_forms = other["win_before"] - set().union(*(v for k, v in other.items() if k != "win_before"))
@@ -134,7 +134,7 @@ def validate(explanation: dict, packet: dict) -> list[str]:
         after_at = first_position(text, after_forms)
         if before_at is not None and after_at is not None and after_at < before_at:
             errors.append(f"{where}: gives win% after the move before win% before it")
-        # "to 53.9 from 31.8" keeps the numbers in order but reverses their roles.
+        # catches "to 53.9 from 31.8": numbers in the right order, but start and end swapped
         for form in before_forms:
             if re.search(rf"\bto\s+{re.escape(form)}(?!\w|\.\d)", text, re.IGNORECASE):
                 errors.append(f"{where}: gives win% before the move as where it ended")

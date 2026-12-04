@@ -1,8 +1,10 @@
-"""The web app. Replay mode reads only committed files. Live mode fetches new
-games, analyses them with Stockfish and calls the LLM for explanations it has
-not stored yet.
+"""Flask app.
 
-Usage: python -m leakfinder.app [replay|live]
+replay (the default) serves everything from data/ and never touches the network.
+live pulls new games, runs Stockfish on anything that hasn't been analysed yet,
+and adds a button on game pages that asks the LLM for an explanation.
+
+    python -m leakfinder.app [replay|live]
 """
 
 import sys
@@ -13,7 +15,7 @@ from flask import Flask, abort, redirect, render_template, request, url_for
 
 from leakfinder.chesscom import ChessComClient, SnapshotClient
 from leakfinder.config import load_settings
-from leakfinder.engine import FIXTURES, analyse_game, fixture_path, open_engine
+from leakfinder.engine import EVALS_DIR, analyse_game, evals_path, open_engine
 from leakfinder.games import MONTHS, load_games
 from leakfinder.moments import load_lines_cache, save_lines_cache
 from leakfinder.report import coach_game, game_id, game_rows, model_summary
@@ -23,11 +25,11 @@ WORKERS = 4
 
 
 def analyse_missing(stockfish_path: str, games) -> None:
-    missing = [g for g in games if not fixture_path(g.url).exists()]
+    missing = [g for g in games if not evals_path(g.url).exists()]
     if not missing:
         return
     print(f"analysing {len(missing)} new games with Stockfish")
-    FIXTURES.mkdir(parents=True, exist_ok=True)
+    EVALS_DIR.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(WORKERS) as pool:
         for result in pool.map(analyse_game, [stockfish_path] * len(missing),
                                [g.url for g in missing], [g.pgn for g in missing]):
@@ -72,9 +74,9 @@ def create_app(mode: str) -> Flask:
     def game_page(gid):
         return show_game(gid, call_llm=False)[1]
 
-    # A paid LLM call happens only on a POST from this app's own pages. Browsers send
-    # Origin with a POST, so a page on another site cannot spend the API key.
-    # A loopback Host stops a DNS rebinding page that sends a matching Origin.
+    # This route spends API credits, so only accept POSTs from our own pages.
+    # Browsers send Origin with a POST, which keeps other sites out, and the
+    # loopback Host check stops DNS rebinding (where Origin would match).
     @app.post("/game/<gid>/explain")
     def explain_game(gid):
         if not live:
@@ -97,6 +99,6 @@ def create_app(mode: str) -> Flask:
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "replay"
     if mode not in ("replay", "live"):
-        raise SystemExit("mode is replay or live")
-    # One thread, because live mode shares one Stockfish process between requests.
+        raise SystemExit("usage: python -m leakfinder.app [replay|live]")
+    # single-threaded on purpose: live mode shares one Stockfish process across requests
     create_app(mode).run(port=8000, threaded=False)

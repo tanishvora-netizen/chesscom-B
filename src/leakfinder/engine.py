@@ -1,8 +1,8 @@
-"""Stockfish evaluations for every position of a game, stored as one fixture file per game.
+"""Runs Stockfish over every position of a game and saves the evals to data/engine/<game id>.json.
 
-Settings come from DECISIONS.md 2: one thread, 64 MB hash, hash cleared before
-every position, 200k nodes. Fixtures are committed so replay gives the same
-numbers on any machine.
+Settings are from DECISIONS.md #2 (1 thread, 64 MB hash, hash cleared before each
+position, 200k nodes). The files are committed, so replay gets the same numbers on
+any machine.
 """
 
 import io
@@ -19,11 +19,11 @@ from leakfinder.config import ROOT
 
 NODES = 200_000
 MATE_CP = 10_000
-FIXTURES = ROOT / "fixtures" / "engine"
+EVALS_DIR = ROOT / "data" / "engine"
 
 
-def fixture_path(url: str) -> Path:
-    return FIXTURES / f"{url.rstrip('/').split('/')[-1]}.json"
+def evals_path(url: str) -> Path:
+    return EVALS_DIR / f"{url.rstrip('/').split('/')[-1]}.json"
 
 
 def evaluate(engine: chess.engine.SimpleEngine, board: chess.Board) -> dict:
@@ -31,7 +31,7 @@ def evaluate(engine: chess.engine.SimpleEngine, board: chess.Board) -> dict:
     if board.is_game_over():
         outcome = board.outcome()
         return {"cp": 0 if outcome.winner is None else -MATE_CP, "pv": []}
-    # game=object() makes python-chess send ucinewgame, so each search starts from an empty hash.
+    # a fresh game=object() makes python-chess send ucinewgame, which clears the hash
     info = engine.analyse(board, chess.engine.Limit(nodes=NODES), game=object())
     return {
         "cp": info["score"].relative.score(mate_score=MATE_CP),
@@ -46,7 +46,7 @@ def open_engine(path: str) -> chess.engine.SimpleEngine:
 
 
 def analyse_game(stockfish_path: str, url: str, pgn_text: str) -> str:
-    out = fixture_path(url)
+    out = evals_path(url)
     if out.exists():
         return f"cached {out.name}"
     game = chess.pgn.read_game(io.StringIO(pgn_text))
@@ -64,8 +64,8 @@ def analyse_game(stockfish_path: str, url: str, pgn_text: str) -> str:
     return f"wrote {out.name}, {len(positions)} positions"
 
 
-def load_fixture(url: str) -> list[dict] | None:
-    path = fixture_path(url)
+def load_evals(url: str) -> list[dict] | None:
+    path = evals_path(url)
     return json.loads(path.read_text())["positions"] if path.exists() else None
 
 
@@ -78,7 +78,7 @@ def main():
     client = ChessComClient(settings.contact_email, settings.cache_dir)
     games = load_games(client, settings.username, settings.time_class, MONTHS)[::-1]
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 4
-    FIXTURES.mkdir(parents=True, exist_ok=True)
+    EVALS_DIR.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(workers) as pool:
         jobs = [pool.submit(analyse_game, settings.stockfish_path, g.url, g.pgn) for g in games]
         for n, job in enumerate(jobs, start=1):

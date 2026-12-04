@@ -6,14 +6,14 @@
 <p class="muted">No rated games found in this time class.</p>
 {% endif %}
 
-<h2>Where your results differ from your rating</h2>
+<h2>Score vs. rating</h2>
 {% if s.too_few %}
-<p class="small muted">The model needs at least 10 games with ratings from before the game. This account has {{ s.used }}.</p>
+<p class="small muted">Not enough games yet. The model needs at least 10 with a pre-game rating, and this account has {{ s.used }}.</p>
 {% else %}
-<p class="small muted">Each game gets an expected score from numbers known before it started: your rating and your
-opponent's rating. A residual is your score minus that expected score. A positive residual means you scored more than
-your rating predicts. {{ s.games - s.used }} games are left out: the first game, and games against opponents rated more than
-400 below you.</p>
+<p class="small muted">Expected score comes from the Elo formula, using both players' ratings going into the game.
+The residual is your actual score minus that, so a positive number means you did better than your rating says you
+should. {{ s.games - s.used }} games are left out (the very first one, plus games against opponents more than 400
+points below you).</p>
 <div class="stats">
   <div><b>{{ s.used }}</b><span class="small muted">games in the model</span></div>
   <div><b>{{ "%.3f"|format(s.expected) }}</b><span class="small muted">mean expected score</span></div>
@@ -30,8 +30,8 @@ your rating predicts. {{ s.games - s.used }} games are left out: the first game,
   {% endfor %}
 </table></div>
 {% endfor %}
-<p class="small muted">An interval that excludes 0 is still only an association. With this many groups, one or two
-will exclude 0 by chance.</p>
+<p class="small muted">Even an interval that excludes 0 only shows an association, and with this many groups one
+or two will do that by chance.</p>
 
 <h3>Calibration</h3>
 <div class="scroll"><table>

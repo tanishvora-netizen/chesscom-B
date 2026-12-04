@@ -1,4 +1,4 @@
-"""Phase 1: Elo expected score, calibration, and residual groups."""
+"""Elo expected score, calibration, and residual groups."""
 
 from leakfinder.chesscom import ChessComClient
 from leakfinder.config import load_settings

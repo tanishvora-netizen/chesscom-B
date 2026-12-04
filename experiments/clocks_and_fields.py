@@ -1,4 +1,4 @@
-"""Phase 0: do %clk clocks parse, and how often is the accuracies field present?"""
+"""Do %clk clocks parse, and how often is the accuracies field present?"""
 
 import io
 from collections import Counter

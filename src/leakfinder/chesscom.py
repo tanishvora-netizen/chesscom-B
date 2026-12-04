@@ -1,7 +1,7 @@
-"""Chess.com public API client.
+"""Small client for the Chess.com public API.
 
-One request at a time, with an ETag cache on disk and backoff on 429.
-Chess.com asks API users to send serial requests and a User-Agent with contact details.
+Chess.com wants serial requests and a User-Agent with contact info, so this makes
+one request at a time, caches responses on disk by ETag and backs off on 429s.
 """
 
 import hashlib
@@ -41,7 +41,7 @@ class ChessComClient:
             wait = float(response.headers.get("Retry-After", 2**attempt))
             time.sleep(wait)
         else:
-            raise RuntimeError(f"Still rate limited after {MAX_RETRIES} tries: {url}")
+            raise RuntimeError(f"still getting 429s after {MAX_RETRIES} tries: {url}")
 
         if response.status_code == 304 and cached:
             self.stats["not_modified"] += 1
@@ -68,7 +68,7 @@ class ChessComClient:
 
 
 class SnapshotClient:
-    """Serves games from a committed file, so replay needs no network."""
+    """Same interface as ChessComClient, but reads data/games.json instead of the API."""
 
     def __init__(self, path: Path):
         self.games = json.loads(path.read_text())

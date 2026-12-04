@@ -1,7 +1,7 @@
-"""Load my rated games in one time class, oldest first, with my pre-game rating.
+"""Loads my rated games for one time class, oldest first.
 
-Ratings stored in a game are post-game (DECISIONS.md 3), so my pre-game rating
-is the rating from my previous game in the same time class.
+Chess.com stores post-game ratings (DECISIONS.md #3), so my rating going into a
+game is my rating after the previous one in the same time class.
 """
 
 import io
@@ -33,7 +33,7 @@ class Game:
 
     @property
     def opponent_rating_before(self) -> int | None:
-        # Measured exact in 29 of 30 games, off by 3 in the last (spikes/phase1/opponent_estimate.py).
+        # exact in 29/30 games I checked, 3 points off in the other (experiments/opponent_estimate.py)
         if self.my_rating_before is None:
             return None
         return self.opponent_rating_after + (self.my_rating_after - self.my_rating_before)

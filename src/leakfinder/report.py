@@ -1,8 +1,8 @@
-"""What the app shows: the rating model over all games, and the coaching for one game.
+"""Builds what the pages show: the rating model across all games, and the coaching for one game.
 
-Explanations are stored keyed by a hash of the model, the prompt and the facts
-packet, so a change to any of them means a new call and replay never shows a
-stale text.
+Explanations are saved under a hash of (model, prompt, packet). If any of those
+change, so does the key, which means replay can't show text that was written for
+different facts.
 """
 
 import hashlib
@@ -14,14 +14,14 @@ import chess.svg
 
 from leakfinder.coach import MODEL, SYSTEM, explain, validate
 from leakfinder.config import ROOT
-from leakfinder.engine import load_fixture
+from leakfinder.engine import load_evals
 from leakfinder.games import Game
 from leakfinder.moments import facts_packet, headline, label, swings, top_moments
 from leakfinder.stats import (
     calibration, expected_score, model_games, my_clock_after_move, residual_groups,
 )
 
-EXPLANATIONS = ROOT / "fixtures" / "explanations"
+EXPLANATIONS = ROOT / "data" / "explanations"
 
 
 def game_id(game: Game) -> str:
@@ -52,7 +52,7 @@ def explain_and_store(game: Game, packet: dict) -> dict:
 
 
 def game_moments(game: Game) -> list[dict] | None:
-    evals = load_fixture(game.url)
+    evals = load_evals(game.url)
     return top_moments(swings(game, evals)) if evals else None
 
 
@@ -67,8 +67,8 @@ def coach_game(game: Game, engine, lines_cache: dict, call_llm: bool) -> dict | 
         try:
             record = explain_and_store(game, packet)
         except anthropic.APIError as e:
-            # Nothing is stored, so the next try calls the model again.
-            llm_error = f"The LLM call failed ({type(e).__name__}). The computed facts are below."
+            # don't store anything, so clicking again retries the call
+            llm_error = f"The LLM call failed ({type(e).__name__}), so here are just the computed facts."
     claims = {}
     if record and not record["errors"]:
         claims = {c["fact_id"]: c["text"] for c in record["claims"]}
@@ -86,14 +86,14 @@ def board_svg(moment: dict, my_color: str) -> str:
         preferred = board.parse_san(moment["engine_line"][0])
         if preferred != played:
             arrows.append(chess.svg.Arrow(preferred.from_square, preferred.to_square, color="#2e7d32"))
-    # Drawn last so it stays on top when both moves start from the same square.
+    # draw my move last so it's on top when both arrows start on the same square
     arrows.append(chess.svg.Arrow(played.from_square, played.to_square, color="#c0392b"))
     orientation = chess.WHITE if my_color == "white" else chess.BLACK
     return chess.svg.board(board, arrows=arrows, orientation=orientation, size=300)
 
 
 def game_rows(games: list[Game]) -> list[dict]:
-    """One row per game, newest first. Expected score uses pre-game numbers only."""
+    """Overview table rows, newest first. Expected score only uses pre-game ratings."""
     rows = []
     for g in reversed(games):
         moments = game_moments(g)
@@ -150,7 +150,7 @@ def clock_bucket(g: Game) -> str | None:
     return "120 s or more"
 
 
-# Calibration splits the games into 10 groups, so the model needs at least that many.
+# calibration uses 10 bins, so we need at least 10 games
 MIN_MODEL_GAMES = 10
 
 
@@ -183,11 +183,11 @@ def model_summary(games: list[Game]) -> dict:
         "calibration": calibration(used),
         "groups": [
             ("Color", residual_groups(used, lambda g: g.my_color)),
-            ("Rating gap before the game", in_order(residual_groups(used, gap_bucket), GAP_ORDER)),
-            ("Your clock after move 20, 3+0 games",
+            ("Rating gap", in_order(residual_groups(used, gap_bucket), GAP_ORDER)),
+            ("Clock after move 20 (3+0 only)",
              in_order(residual_groups(used, clock_bucket), CLOCK_ORDER)),
             ("Previous game", residual_groups(used, after_loss)),
-            ("Opening (ECO codes with 15 games or more)",
+            ("Opening (ECO codes with 15+ games)",
              [r for r in residual_groups(used, lambda g: g.eco) if r["n"] >= 15]),
         ],
     }

@@ -1,4 +1,4 @@
-"""Phase 1: how far is "opponent post-game rating plus my change" from the opponent's real pre-game rating?
+"""How far is "opponent post-game rating plus my change" from the opponent's real pre-game rating?
 
 The real pre-game rating is the opponent's rating in their previous rated game
 of the same time class, read from their own archives. If the error depends on

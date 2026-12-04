@@ -1,18 +1,18 @@
-"""Phase 2: how often is the engine line short, and how many moments does the "already decided" rule remove?"""
+"""How often is the engine line short, and how many moments does the "already decided" rule remove?"""
 
 from collections import Counter
 
 from leakfinder.chesscom import ChessComClient
 from leakfinder.config import load_settings
-from leakfinder.engine import load_fixture
+from leakfinder.engine import load_evals
 from leakfinder.games import MONTHS, load_games
 from leakfinder.moments import LINE_PLIES, already_decided, label, swings
 
 settings = load_settings()
 client = ChessComClient(settings.contact_email, settings.cache_dir)
-games = [(g, load_fixture(g.url)) for g in load_games(client, settings.username, settings.time_class, MONTHS)]
+games = [(g, load_evals(g.url)) for g in load_games(client, settings.username, settings.time_class, MONTHS)]
 games = [(g, e) for g, e in games if e is not None]
-print(f"{len(games)} games with engine fixtures")
+print(f"{len(games)} games with engine evals")
 
 positions = [p for _, e in games for p in e if p["pv"]]
 lengths = Counter(min(len(p["pv"]), LINE_PLIES) for p in positions)

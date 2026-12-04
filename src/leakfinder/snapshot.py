@@ -1,4 +1,4 @@
-"""Save my games from the 12-month window to fixtures/games.json for replay."""
+"""Dumps the last 12 months of my games to data/games.json so replay can run offline."""
 
 import json
 
@@ -6,8 +6,8 @@ from leakfinder.chesscom import ChessComClient
 from leakfinder.config import ROOT, load_settings
 from leakfinder.games import MONTHS
 
-SNAPSHOT = ROOT / "fixtures" / "games.json"
-# Replay reads the committed snapshot, whoever CHESSCOM_USER names.
+SNAPSHOT = ROOT / "data" / "games.json"
+# replay always uses this account's snapshot, whatever CHESSCOM_USER is set to
 SNAPSHOT_USER = "popularvines"
 SNAPSHOT_TIME_CLASS = "blitz"
 KEEP = ("url", "pgn", "time_control", "end_time", "rated", "time_class", "rules", "white", "black", "eco")

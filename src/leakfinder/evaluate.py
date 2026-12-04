@@ -1,7 +1,9 @@
-"""Explain the newest games and report how many explanations pass the validator.
+"""Eval run: explain the newest N games (default 60) and count how many pass the validator.
 
-Also extends the engine line of every top moment in every game, so replay
-needs no engine. Usage: python -m leakfinder.evaluate [number of games, default 60]
+It also fills in the extended engine line for every top moment in every game, so
+replay never needs Stockfish.
+
+    python -m leakfinder.evaluate [N]
 """
 
 import sys
@@ -30,7 +32,7 @@ def main():
     finally:
         engine.quit()
         save_lines_cache(lines_cache)
-    print(f"{len(packets)} games with engine fixtures, lines cached for every top moment")
+    print(f"{len(packets)} games with engine evals, lines cached for all top moments")
 
     newest = [(g, p) for g, p in packets if p["moments"]][-count:]
     records = []
