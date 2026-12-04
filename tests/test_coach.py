@@ -1,6 +1,6 @@
 import pytest
 
-from leakfinder.coach import BANNED, validate
+from leakfinder.coach import validate
 
 FEN = "rnbq1rk1/pp1p1ppp/4pn2/2p5/1b1PPB2/2N2P2/PPP1N1PP/R2QKB1R b KQ - 1 6"
 PACKET = {"moments": [{

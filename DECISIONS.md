@@ -1,10 +1,10 @@
 # Decisions
 
-What I chose and why. Unless an entry says otherwise, the numbers come from the scripts in `experiments/`.
+What I chose and why. Unless an entry says otherwise, the numbers come from the scripts in `experiments/`. "The first prototype" is phase 0 in TIMELOG.md.
 
 ## 1. Stockfish 16 from Ubuntu's package
 
-The build machine couldn't download Stockfish releases from GitHub, and Ubuntu 24.04 ships Stockfish 16, so that's what I used. Engine results are committed, so replay gives the same numbers whatever engine you have installed. Live mode on a different Stockfish version will give different evals.
+The build machine couldn't download Stockfish releases from GitHub, and Ubuntu 24.04 ships Stockfish 16. I went with that. Engine results are committed, so replay gives the same numbers whatever engine you have installed. Live mode on a different Stockfish version will give different evals.
 
 ## 2. One thread, 64 MB hash, hash cleared before every position
 
@@ -14,11 +14,9 @@ Clearing the hash before each position made reruns identical in 88 of 88 positio
 
 ## 3. Ratings in game data are post-game
 
-So my pre-game rating is my rating from the previous game.
+Tested with `experiments/sign_test.py` on 422 rated blitz games. In 352 of 353 consecutive decisive pairs, the rating change has the same sign as the later game's result (p = 3.9e-104). It matches the earlier game's result in only 190 of 353 (p = 0.17). Treating the stored rating as a pre-game number would leak that game's result, which is why my pre-game rating comes from the previous game instead.
 
-Tested with `experiments/sign_test.py` on 422 rated blitz games. In 352 of 353 consecutive decisive pairs, the rating change has the same sign as the later game's result (p = 3.9e-104). It matches the earlier game's result in only 190 of 353 (p = 0.17). Treating the stored rating as a pre-game number would leak that game's result.
-
-Two more things came out of the test. Aborted games leave the rating unchanged, so I drop them. And the one pair that broke the rule spans a 20-day break where my rating went up by more than a loss would allow, most likely a refund after an opponent got banned. Ratings can move between games like that, so the previous game's rating is an estimate. Here it was wrong in about 1 of 350 pairs.
+Two more things came out of the test. Aborted games don't change the rating, which is why I drop them. And the one pair that broke the rule spans a 20-day break where my rating went up by more than a loss would allow, most likely a refund after an opponent got banned. Ratings can move between games like that, so the previous game's rating is an estimate. Here it was wrong in about 1 of 350 pairs.
 
 ## 4. Not using the accuracies field
 
@@ -30,7 +28,7 @@ claude-sonnet-5-5 returns a 400 for any non-default temperature, so I can't make
 
 ## 6. Server-side fallback on refusals
 
-The call sends `fallbacks="default"` with the `server-side-fallback-2026-07-01` beta. If the model refuses, the API reruns the same request on a fallback model chosen by refusal category. Each stored explanation records `stop_reason` and `model`, so a fallback shows up in the record.
+The call sends `fallbacks="default"` with the `server-side-fallback-2026-07-01` beta. If the model refuses, the API reruns the same request on a fallback model chosen by refusal category. Each stored explanation records `stop_reason` and `model`, and that's where a fallback would show up.
 
 ## 7. The no-mistakes gate runs in the cloud session
 
@@ -46,7 +44,7 @@ Checked with `experiments/opponent_estimate.py` on 15 wins and 15 losses, agains
 
 ## 10. Leaving out opponents rated more than 400 below me
 
-58 of the 674 games are against 2 opponents rated around 1000, and 53 of those are against the same player. Elo expected 0.990 in those games and I scored 0.853. With them in, the top decile expected 0.949 and scored 0.824. The rule only uses pre-game ratings, so it can't leak a result. After this rule and dropping the first game (which has no pre-game rating), 615 games are left.
+58 of the 674 games are against 2 opponents rated around 1000, and 53 of those are against the same player. Elo expected 0.990 in those games and I scored 0.853. With them in, the top decile expected 0.949 and scored 0.824. The rule only looks at pre-game ratings. It can't leak a result. After this rule and dropping the first game (which has no pre-game rating), 615 games are left.
 
 ## 11. Elo expected score with no White bonus
 
@@ -58,8 +56,8 @@ An earlier version fitted the bonus on the same games the residuals use. That le
 
 A residual is score minus Elo expected score, and the intervals come from 2000 bootstrap resamples. Clock groups only use 3+0 games, since 3+2 clocks aren't comparable. In the 615-game run, two groups had intervals that exclude zero:
 
-- B40, 16 games, residual -0.270, interval -0.451 to -0.054. Eight ECO codes reach 15 games, so one of them excluding zero by chance is likely. It's a lead to check, not a finding.
-- 120 seconds or more on my clock after move 20, 202 games, residual +0.117, interval +0.053 to +0.179. The clock reading comes from inside the game, so it's an association, not a cause. Games that ended before my move 20 aren't in the clock groups. Those 64 games had a residual of -0.106, so the clock groups leave out games that went worse than expected.
+- B40, 16 games, residual -0.270, interval -0.451 to -0.054. Eight ECO codes reach 15 games, so one of them excluding zero by chance is likely. It's a lead to check.
+- 120 seconds or more on my clock after move 20, 202 games, residual +0.117, interval +0.053 to +0.179. Because the clock reading comes from inside the game, this is an association and not a cause. Games that ended before my move 20 aren't in the clock groups. Those 64 games had a residual of -0.106, so the clock groups leave out games that went worse than expected.
 
 "Previous game" means the game just before in the full list, including games left out of the model. Games after a loss had a residual of -0.018 (interval -0.075 to +0.040). White games: +0.012 (-0.039 to +0.064). Black games: +0.007 (-0.046 to +0.061). The rating-gap groups all have intervals that include zero.
 
@@ -69,7 +67,7 @@ The run covers all 674 games in the 12-month window. Each process opens its own 
 
 ## 14. Engine lines are extended to 6 plies
 
-At 200k nodes, 10.3% of positions came back with a 1-ply line and 23.6% with a 2-ply line (out of 53,218 positions). A one-move line gives the coach nothing to show. So when a moment's line is shorter than 6 plies, code searches again from the end of the line with the same settings until it has 6 plies or the game ends. Extended lines are cached in `data/engine_lines.json`, so replay doesn't need an engine.
+At 200k nodes, 10.3% of positions came back with a 1-ply line and 23.6% with a 2-ply line (out of 53,218 positions). A one-move line gives the coach nothing to show. So when a moment's line is shorter than 6 plies, code searches again from the end of the line with the same settings until it has 6 plies or the game ends. Extended lines are cached in `data/engine_lines.json`. Replay doesn't need an engine.
 
 The other options were showing short lines as they are, or searching the moment again with more nodes. Extending keeps the node count fixed and the line deterministic.
 
@@ -129,7 +127,7 @@ The first live call outside the eval set followed "game-changing" with another s
 Greptile reviewed the whole project and raised five findings. I checked each one against the code before changing anything.
 
 - The validator accepted a claim with the facts reversed: "You played d5. The engine preferred Nh5, and your win% rose from 31.8 to 53.9." It now rejects a claim that names an engine-line move before the played move, or names one without the played move at all. It also rejects "to" in front of the before-move win%, "from" in front of the after-move win%, the two numbers in the wrong order, and a list of words that say win% went up. A number shared with another field of the moment, like move 24 and 24.0%, is left out of these checks. Greptile showed that my first version could be dodged with different wording, and since these are pattern checks on free text, unusual wording can still get through. Code-written fact sentences would close the gap completely, but I went with the pattern checks plus a README that's clear about what they cover. All 60 stored explanations pass.
-- In live mode, opening a game page called the LLM, so any website open in the browser could request those pages from localhost and spend the API key. Game pages never call the LLM now. There's an "Explain this game" button that sends a POST, and the app refuses a POST whose Origin or Sec-Fetch-Site header shows another site. It also refuses a POST whose Host isn't localhost, 127.0.0.1 or ::1, which stops DNS rebinding. I picked this over only allowing LLM calls from the command line.
+- In live mode, opening a game page called the LLM, so any website open in the browser could request those pages from localhost and spend the API key. Game pages never call the LLM now. There's an "Explain this game" button that sends a POST, and the app refuses a POST whose Origin or Sec-Fetch-Site header shows another site. It also refuses a POST whose Host isn't localhost, 127.0.0.1 or ::1, which stops a DNS rebinding page. I picked this over only allowing LLM calls from the command line.
 - A failed LLM request showed an error page instead of the game's facts. The page now shows the facts and a message, and nothing is stored, so the next try calls the model again.
 - The overview crashed for an account with fewer than 10 usable games. It now shows a message where the model would be.
 - The Chess.com link on a game page only shows up when the URL starts with `https://www.chess.com/`.

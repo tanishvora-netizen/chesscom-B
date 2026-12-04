@@ -183,8 +183,8 @@ def model_summary(games: list[Game]) -> dict:
         "calibration": calibration(used),
         "groups": [
             ("Color", residual_groups(used, lambda g: g.my_color)),
-            ("Rating gap", in_order(residual_groups(used, gap_bucket), GAP_ORDER)),
-            ("Clock after move 20 (3+0 only)",
+            ("Rating gap (pre-game)", in_order(residual_groups(used, gap_bucket), GAP_ORDER)),
+            ("Your clock after move 20 (3+0 only)",
              in_order(residual_groups(used, clock_bucket), CLOCK_ORDER)),
             ("Previous game", residual_groups(used, after_loss)),
             ("Opening (ECO codes with 15+ games)",

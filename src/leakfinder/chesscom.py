@@ -68,7 +68,7 @@ class ChessComClient:
 
 
 class SnapshotClient:
-    """Same interface as ChessComClient, but reads data/games.json instead of the API."""
+    """Stands in for ChessComClient in load_games, reading data/games.json instead of the API."""
 
     def __init__(self, path: Path):
         self.games = json.loads(path.read_text())

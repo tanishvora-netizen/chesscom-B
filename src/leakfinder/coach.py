@@ -125,7 +125,7 @@ def validate(explanation: dict, packet: dict) -> list[str]:
             if played_at is not None and move_at is not None and move_at < played_at:
                 errors.append(f"{where}: names the engine's move {move} before the played move {moment['played']}")
 
-        # Skip numbers that also match another field (move 24 vs 24.0%), we can't tell which one the text means.
+        # Skip numbers that also match another field (move 24 vs 24.0%), since we can't tell which one the text means.
         fields = ("move_number", "win_before", "win_after", "win_change", "clock_seconds")
         other = {k: number_text(moment[k]) for k in fields}
         before_forms = other["win_before"] - set().union(*(v for k, v in other.items() if k != "win_before"))

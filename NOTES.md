@@ -9,7 +9,7 @@ Everything is built around one rule: code and Stockfish compute every chess fact
 The pipeline:
 
 1. Pull 12 months of games from the Chess.com public API, which comes to 674 rated blitz games.
-2. Give each game an Elo expected score using only numbers known before the game. This took more care than I expected, because Chess.com stores ratings after each game. My pre-game rating is my rating after the previous game. For the opponent I use their post-game rating plus my rating change, which matched their real pre-game rating in 29 of the 30 games I checked.
+2. Give each game an Elo expected score using only numbers known before the game. Chess.com stores ratings after each game, so my pre-game rating is my rating after the previous game. For the opponent I use their post-game rating plus my rating change, which matched their real pre-game rating in 29 of the 30 games I checked.
 3. Group the residuals (my score minus expected) by color, rating gap, clock, previous result and opening. Any group with 15+ games gets a bootstrap 95% interval.
 4. Run Stockfish 16 on every position at 200k nodes, clearing the hash before each search so a position gets the same result on every run. A Lichess curve turns each eval into a win%.
 5. For each game, pick the three moves of mine that lost the most win%, label each one game-changing, costly or slip by size, and build a facts packet.
@@ -32,9 +32,9 @@ Explanations are stored under a hash of the model, prompt and packet, so replay 
 
 ## Limitations
 
-- The validator matches patterns, it doesn't understand meaning, so a reversal in unusual wording can still pass. "The engine preferred Nh5, but you played d5" passes, while the true version, with the moves the other way round, gets rejected.
+- The validator works on patterns rather than meaning. A reversal in unusual wording can still pass. "The engine preferred Nh5, but you played d5" passes, while the true version, with the moves the other way round, gets rejected.
 - The LLM can only explain a move through the engine line and the win% change. It can't say why a move was bad in chess terms, like a fork or a weak square, because the packet has no facts like that.
-- The residual groups show associations, not causes. One clock group and one opening exclude 0, and with this many groups one of those may well be chance.
+- The residual groups show associations, not causes. One clock group and one opening exclude 0, and with this many groups one of those may be chance.
 - It covers one account and one time class, and the stats only use 12 months of games.
 - Live mode uses whatever Stockfish is installed locally, and a different version gives different numbers for new games.
 

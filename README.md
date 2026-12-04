@@ -1,6 +1,6 @@
 # leakfinder
 
-A chess coach for my Chess.com account. It goes through a year of my rated blitz games and tries to answer two questions:
+A chess coach for one Chess.com account. It goes through a year of rated blitz games and tries to answer two questions:
 
 1. Where do my results differ from what my rating predicts?
 2. In a given game, which of my moves cost me the most, and what did the engine want instead?
@@ -9,13 +9,13 @@ The main design rule is that every chess fact comes from code or Stockfish. The 
 
 ## Running it
 
-You need Python 3.11+ and [uv](https://docs.astral.sh/uv/). Then:
+You need Python 3.11+ and [uv](https://docs.astral.sh/uv/). After that, this one command installs the dependencies and starts the app:
 
 ```
 make demo
 ```
 
-and open http://localhost:8000. The demo runs entirely off committed data, so it doesn't need a network connection, an API key, Stockfish or a `.env`.
+Then open http://localhost:8000. The demo runs entirely off committed data, so it doesn't need a network connection, an API key, Stockfish or a `.env`.
 
 | Command | What it does | Needs |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ From 674 games between 2025-12-22 and 2026-11-29:
 
 - The Elo model expects 0.512 and I scored 0.521. Every decile of expected score is within 0.12 of the actual score.
 - In 3+0, games where I still had 120+ seconds after move 20 have a residual of +0.117 (interval +0.053 to +0.179). That's an association. It doesn't show that saving time is what makes me score better.
-- The only other group whose interval excludes 0 is one opening code with 16 games, and I think that's most likely chance (DECISIONS.md #12).
+- The only other group whose interval excludes 0 is one opening code with 16 games, which DECISIONS.md #12 treats as likely chance.
 - On the newest 60 games, all 60 explanations passed the validator and the model didn't refuse any. Those 60 calls used 74,386 input and 26,294 output tokens.
 
 ## Limitations

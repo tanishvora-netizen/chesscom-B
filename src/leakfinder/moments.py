@@ -71,7 +71,7 @@ def top_moments(rows: list[dict]) -> list[dict]:
 
 
 def full_line(engine: chess.engine.SimpleEngine | None, fen: str, pv: list[str], cache: dict) -> list[str]:
-    """Engine line from fen, padded out to LINE_PLIES moves unless the game ends first.
+    """Engine line from fen, padded out to LINE_PLIES plies unless the game ends first.
 
     At 200k nodes Stockfish sometimes returns just one move, so keep searching from
     the end of the line (same settings) until it's long enough.
@@ -135,7 +135,7 @@ def facts_packet(game: Game, moments: list[dict], engine, lines_cache: dict) -> 
 
 
 def headline(packet: dict) -> str:
-    """Built from the label counts here rather than by the LLM, which miscounted once (DECISIONS.md #16)."""
+    """Built from the label counts here rather than by the LLM, which got the count wrong in the first prototype (DECISIONS.md #16)."""
     counts = {}
     for m in packet["moments"]:
         counts[m["label"]] = counts.get(m["label"], 0) + 1
